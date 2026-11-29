@@ -210,6 +210,21 @@ button.card.between,button.between{display:flex}
 .meal.eaten{opacity:.72}
 .guide{padding:6px 15px}.guide .grow{padding:10px 0;border-bottom:1px solid var(--line)}.guide .grow:last-child{border-bottom:0}
 .seg button{transition:background-color .15s,color .15s}
+
+/* ---------- v6 feel ---------- */
+html,body,*{touch-action:manipulation}
+.ba{touch-action:none}
+.tv.show{animation:tvin .14s ease-out}
+@keyframes tvin{from{opacity:.4}}
+#sheet{transform:translate3d(0,105%,0);transition:transform .26s cubic-bezier(.2,.9,.25,1)}
+#sheet.on{transform:translate3d(0,0,0)}
+#sheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#scrim{transition:opacity .2s}
+.tab{position:relative}
+.tab .ti{display:flex;align-items:center;justify-content:center;width:52px;height:30px;border-radius:15px;transition:background-color .15s}
+.tab.on .ti{background:rgba(184,255,60,.14)}
+.tab:active .ti{background:rgba(184,255,60,.22)}
+@media (prefers-reduced-motion:reduce){.tv.show{animation:none}#sheet{transition:none}}
 </style>
 </head>
 <body>
@@ -339,29 +354,35 @@ const EX={
  lext:{n:'Leg extension',m:'Quads',t:'I',inc:2.5,cues:['Pad on the front of your ankles, knees lined up with the machine’s pivot.','Hold the handles and sit tall.','Straighten your legs and squeeze your thighs for a second.','Lower slowly over 2–3 seconds.'],sw:['Goblet squat (slow)','Sissy squat (assisted)']},
  slcurl:{n:'Seated leg curl',m:'Hamstrings',t:'I',inc:2.5,cues:['Thigh pad locked down, ankle pad behind your heels.','Sit tall, hold the handles.','Curl your heels down and back, squeeze.','Return slowly until your legs are almost straight.'],sw:['Lying leg curl']},
  secalf:{n:'Seated calf raise',m:'Calves',t:'I',inc:5,cues:['Pad on your lower thighs, balls of your feet on the edge.','Lower your heels for a full stretch.','Push up as high as you can and pause.','Slow reps, no bouncing.'],sw:['Calf press on leg press','Standing calf raise']},
+ knee:{n:'Hanging knee raise',m:'Lower abs, hip flexors',t:'A',inc:0,cues:['Hang from a pull-up bar, or use the captain’s chair with your back against the pad.','Brace your stomach and don’t swing.','Curl your knees up towards your chest, tilting your hips up at the top.','Lower slowly. Keep knees bent for now; straighten your legs later to make it harder.'],sw:['Captain’s chair knee raise','Reverse crunch on a bench','Lying leg raise']},
+ abduct:{n:'Hip abduction machine',m:'Outer glutes',t:'I',inc:5,cues:['Sit tall with the pads on the outside of your knees.','Push your knees out as wide as you can.','Squeeze your glutes for a second at the widest point.','Let the pads come back slowly, keeping tension.'],sw:['Cable hip abduction','Banded side walk']},
+ chop:{n:'Cable woodchopper',m:'Obliques, core',t:'A',inc:2.5,cues:['Set a cable at shoulder height and stand side-on, feet wide.','Keep your arms almost straight and turn from your torso, not your arms.','Pull the handle diagonally down across your body to the opposite hip.','Return slowly. Do all reps on one side, then switch.'],sw:['Pallof press','Side plank']},
  plank:{n:'Plank',m:'Core',t:'T',inc:0,cues:['Forearms on the floor, elbows under your shoulders.','Body in a straight line from head to heels.','Squeeze your glutes and brace your stomach like you’re about to be punched.','Breathe steadily. Stop when your hips start to sag.'],sw:['Dead bug','Kneeling ab wheel']}
 };
 const SPLIT=['push','pull','legs','upper','lower'];
 const DAYS={
  push:{n:'Push',f:'Chest, shoulders and triceps',ex:['bench','incdb','dbsp','clat','pec','rope','ohext']},
- pull:{n:'Pull',f:'Back and biceps',ex:['latpd','crow','csrow','face','ezc','ham']},
+ pull:{n:'Pull',f:'Back, biceps and abs',ex:['latpd','crow','csrow','face','ezc','ham','knee']},
  legs:{n:'Legs',f:'Quads, hamstrings, calves and abs',ex:['squat','rdl','lpress','lcurl','scalf','crunch']},
  upper:{n:'Upper',f:'Whole upper body',ex:['incbb','dbrow','mshp','ngpd','dblat','ccurl','mdip']},
- lower:{n:'Lower',f:'Glutes, legs and core',ex:['hack','thrust','lunge','lext','slcurl','secalf','plank']}};
+ lower:{n:'Lower',f:'Glutes, legs and core',ex:['hack','thrust','abduct','lext','slcurl','chop','plank']}};
 const FOOD={
- chicken:{n:'Chicken breast, cooked',k:165,p:31,c:0,f:3.6,buy:'Boneless chicken breast',raw:1.33,cat:'Meat'},
+ chicken:{n:'Chicken breast (boneless), cooked',k:165,p:31,c:0,f:3.6,buy:'Boneless chicken breast',raw:1.33,cat:'Meat'},
+ cseekh:{n:'Chicken seekh kebab (home-made), cooked',k:165,p:25,c:3,f:6,buy:'Chicken breast qeema (for seekh kebabs)',raw:1.3,cat:'Meat'},
  beef:{n:'Lean beef (undercut / boti), cooked',k:180,p:29,c:0,f:7,buy:'Lean beef undercut or boti, fat trimmed',raw:1.43,cat:'Meat'},
  mince:{n:'Lean beef qeema, cooked',k:217,p:26,c:0,f:12,buy:'Lean beef qeema (ask the butcher to remove the fat)',raw:1.33,cat:'Meat'},
+ bseekh:{n:'Beef seekh kebab (home-made), cooked',k:200,p:24,c:3,f:10,buy:'Lean beef qeema (ask the butcher to remove the fat)',raw:1.3,cat:'Meat'},
+ mutton:{n:'Lean mutton (boneless leg), cooked',k:205,p:28,c:0,f:10,buy:'Boneless mutton leg, fat trimmed',raw:1.45,cat:'Meat'},
  rice:{n:'Brown rice, cooked',k:123,p:2.7,c:25.6,f:1,buy:'Brown rice (dry)',raw:.38,cat:'Carbs'},
+ wrice:{n:'White basmati rice, cooked',k:130,p:2.7,c:28,f:.3,buy:'White basmati rice (dry)',raw:.36,cat:'Carbs'},
  bread:{n:'Brown bread',k:250,p:12.5,c:42,f:3.5,buy:'Brown bread (1 slice ≈ 35 g)',raw:1,cat:'Carbs'},
  bun:{n:'Brown burger bun',k:255,p:10,c:46,f:3.5,buy:'Brown burger buns (1 bun ≈ 70 g)',raw:1,cat:'Carbs'},
- wrap:{n:'Tortilla wrap',k:290,p:9,c:48,f:7.5,buy:'Tortilla wraps (1 wrap ≈ 60 g)',raw:1,cat:'Carbs'},
- spag:{n:'Spaghetti, cooked',k:158,p:5.8,c:31,f:.9,buy:'Spaghetti (dry)',raw:.42,cat:'Carbs'},
  banana:{n:'Banana',k:89,p:1.1,c:22.8,f:.3,buy:'Bananas (1 medium ≈ 120 g)',raw:1,cat:'Fruit & salad'},
- apple:{n:'Apple',k:52,p:.3,c:14,f:.2,buy:'Apples (1 medium ≈ 170 g)',raw:1,cat:'Fruit & salad'},
- dates:{n:'Dates',k:282,p:2.5,c:75,f:.4,buy:'Dates (1 date ≈ 8 g)',raw:1,cat:'Fruit & salad'},
- guava:{n:'Guava',k:68,p:2.6,c:14,f:1,buy:'Guavas (1 medium ≈ 100 g)',raw:1,cat:'Fruit & salad'},
+ gapple:{n:'Green apple',k:58,p:.4,c:14,f:.2,buy:'Green apples (1 medium ≈ 150 g)',raw:1,cat:'Fruit & salad'},
+ watermelon:{n:'Watermelon',k:30,p:.6,c:7.6,f:.2,buy:'Watermelon (flesh weight)',raw:1,cat:'Fruit & salad'},
  orange:{n:'Orange / kinnow',k:47,p:.9,c:12,f:.1,buy:'Oranges or kinnows (1 ≈ 130 g peeled)',raw:1,cat:'Fruit & salad'},
+ grapes:{n:'Grapes',k:69,p:.7,c:18,f:.2,buy:'Grapes',raw:1,cat:'Fruit & salad'},
+ cherries:{n:'Cherries',k:63,p:1.1,c:16,f:.2,buy:'Cherries (weigh without stones)',raw:1,cat:'Fruit & salad'},
  cucumber:{n:'Cucumber',k:15,p:.7,c:3.6,f:.1,buy:'Cucumbers',raw:1,cat:'Fruit & salad'},
  carrot:{n:'Carrot',k:41,p:.9,c:9.6,f:.2,buy:'Carrots',raw:1,cat:'Fruit & salad'},
  lemon:{n:'Lemon juice',k:22,p:.4,c:6.9,f:.2,buy:'Lemons (1 lemon ≈ 30 g juice)',raw:1,cat:'Fruit & salad'},
@@ -371,39 +392,35 @@ const FOOD={
  gg:{n:'Ginger-garlic paste',k:80,p:2,c:15,f:1,buy:'Ginger-garlic paste',raw:1,cat:'Sauces & spices'},
  tikka:{n:'Tikka masala (spice mix)',k:300,p:10,c:40,f:10,buy:'Tikka masala spice mix',raw:1,cat:'Sauces & spices'},
  oil:{n:'Cooking oil',k:884,p:0,c:0,f:100,buy:'Cooking oil (1 teaspoon ≈ 4.5 g; measure it)',raw:1,cat:'Pantry'},
- honey:{n:'Honey',k:304,p:.3,c:82,f:0,buy:'Honey',raw:1,cat:'Pantry'},
+ coffee:{n:'Black coffee',k:2,p:.1,c:0,f:0},
  tikkaboti:{n:'Chicken tikka / boti (restaurant)',k:190,p:25,c:3,f:9},
  karahi:{n:'Chicken karahi',k:185,p:20,c:4,f:10},
- seekh:{n:'Beef seekh kebab',k:240,p:20,c:4,f:16},
- wrice:{n:'White rice, cooked',k:130,p:2.7,c:28,f:.3},
  biryani:{n:'Chicken biryani',k:175,p:9,c:21,f:6},
  roti:{n:'Roti / chapati',k:300,p:9,c:55,f:5},
  naan:{n:'Naan',k:290,p:9,c:50,f:6},
  paratha:{n:'Paratha',k:330,p:7,c:45,f:14},
- daal:{n:'Daal, cooked',k:120,p:7,c:18,f:2.5},
- mango:{n:'Mango',k:60,p:.8,c:15,f:.4},
  mayo:{n:'Mayonnaise (regular)',k:680,p:1,c:1,f:75},
  chai:{n:'Chai with milk and sugar',k:70,p:2,c:9,f:2.5},
  soda:{n:'Soft drink (regular)',k:42,p:0,c:10.6,f:0}
 };
-const MEALS=[{k:'b',n:'Breakfast',w:'Morning'},{k:'l',n:'Lunch',w:'Midday'},{k:'s',n:'Snack',w:'Before the gym'},{k:'d',n:'Dinner',w:'After the gym'}];
+const MEALS=[{k:'b',n:'Breakfast',w:'After your weigh-in'},{k:'l',n:'Lunch',w:'Packed for work'},{k:'s',n:'Snack',w:'Before the gym'},{k:'d',n:'Dinner',w:'After the gym'}];
 const PLANS={
- A:[{t:'Chicken tikka sandwich',i:[['bread',70,'c'],['chicken',130,'p'],['cucumber',50,'v'],['chilli',10,'c'],['tikka',5,'s'],['lemon',10,'s'],['gg',5,'s'],['oil',3,'f']],also:'Salt, black pepper',how:['Marinate the chicken in tikka masala, lemon juice and ginger-garlic paste (overnight is best).','Cook in a non-stick pan with the measured oil, 5–6 min a side, then slice.','Toast the bread, spread the chilli garlic sauce, and add the chicken and sliced cucumber.']},
-    {t:'Chicken boti & brown rice',i:[['chicken',170,'p'],['rice',200,'c'],['cucumber',60,'v'],['carrot',60,'v'],['tikka',6,'s'],['lemon',10,'s'],['gg',5,'s'],['oil',5,'f']],also:'Salt, chaat masala',how:['Cube the chicken and marinate in tikka masala, lemon juice and ginger-garlic paste.','Cook on a griddle or pan with the oil until charred, or air-fry 12–14 min at 200 °C.','Serve on brown rice with a cucumber and carrot salad, lemon and chaat masala.']},
-    {t:'Banana & dates',i:[['banana',120,'c'],['dates',25,'c']],also:'',how:['Eat 60–90 minutes before the gym.']},
-    {t:'Beef burger',i:[['bun',70,'c'],['mince',160,'p'],['ketchup',15,'c'],['mustard',5,'s'],['cucumber',40,'v'],['oil',3,'f']],also:'Salt, black pepper, red chilli',how:['Mix the qeema with salt, pepper and a pinch of chilli; shape one thick patty.','Cook in the oil 4–5 min a side until cooked through.','Toast the bun; add ketchup, mustard, cucumber and the patty.']}],
- B:[{t:'Chicken wrap',i:[['wrap',60,'c'],['chicken',130,'p'],['carrot',40,'v'],['cucumber',40,'v'],['ketchup',10,'c'],['chilli',5,'c'],['lemon',5,'s'],['oil',3,'f']],also:'Salt, black pepper',how:['Season the chicken with salt, pepper and lemon; pan-cook with the oil, then slice.','Warm the wrap for 20 seconds in a dry pan.','Fill with chicken, grated carrot and cucumber; add ketchup and chilli garlic sauce; roll tight.']},
-    {t:'Beef steak & brown rice',i:[['beef',150,'p'],['rice',200,'c'],['cucumber',80,'v'],['lemon',10,'s'],['oil',5,'f']],also:'Salt, black pepper',how:['Season the beef with salt, black pepper and lemon.','Sear in a very hot pan with the oil, 3–4 min a side; rest 5 min, then slice.','Serve with brown rice and cucumber.']},
-    {t:'Apple, toast & honey',i:[['apple',160,'c'],['bread',35,'c'],['honey',10,'c']],also:'',how:['Toast the bread and drizzle the honey; apple on the side.','Eat 60–90 minutes before the gym.']},
-    {t:'Chicken tikka wraps (2)',i:[['wrap',120,'c'],['chicken',160,'p'],['cucumber',60,'v'],['carrot',40,'v'],['chilli',15,'c'],['tikka',5,'s'],['oil',4,'f']],also:'Salt, lemon',how:['Marinate the chicken in tikka masala, salt and lemon; cook with the oil until charred.','Slice and split between two warm wraps.','Add cucumber, carrot and chilli garlic sauce; roll tight.']}],
- C:[{t:'Beef qeema bun',i:[['bun',70,'c'],['mince',130,'p'],['cucumber',40,'v'],['ketchup',10,'c'],['gg',5,'s'],['oil',3,'f']],also:'Salt, red chilli powder, cumin',how:['Brown the qeema in the oil with ginger-garlic paste, salt, chilli and cumin; cook until dry.','Pour off any fat left in the pan.','Toast the bun; fill with qeema, cucumber and ketchup.']},
-    {t:'Garlic chicken spaghetti',i:[['spag',180,'c'],['chicken',150,'p'],['gg',5,'s'],['oil',7,'f']],also:'Salt, chilli flakes, black pepper',how:['Boil the spaghetti in salted water, then drain (keep a splash of the water).','Cook sliced chicken in the oil with ginger-garlic paste and chilli flakes.','Toss the spaghetti in the pan with the splash of pasta water and black pepper.']},
-    {t:'Guava & banana',i:[['guava',180,'c'],['banana',100,'c']],also:'Chaat masala on the guava (optional)',how:['Eat 60–90 minutes before the gym.']},
-    {t:'Grilled chicken & brown rice',i:[['chicken',170,'p'],['rice',170,'c'],['carrot',50,'v'],['cucumber',50,'v'],['tikka',6,'s'],['lemon',10,'s'],['oil',5,'f']],also:'Salt',how:['Marinate the chicken in tikka masala, lemon and salt.','Grill, pan-cook with the oil, or air-fry 15 min at 200 °C.','Serve with brown rice, carrot and cucumber.']}],
- D:[{t:'Chicken toast & banana',i:[['bread',35,'c'],['chicken',130,'p'],['banana',120,'c'],['mustard',5,'s'],['oil',3,'f']],also:'Salt, black pepper',how:['Pan-cook the chicken with the oil, salt and pepper; slice.','Toast the bread, spread the mustard and top with the chicken.','Banana on the side.']},
-    {t:'Chicken burger & apple',i:[['bun',70,'c'],['chicken',160,'p'],['ketchup',10,'c'],['mustard',5,'s'],['cucumber',40,'v'],['apple',150,'c'],['oil',4,'f']],also:'Salt, black pepper, garlic powder',how:['Mince the chicken breast (or ask the butcher), season and shape one patty.','Cook in the oil 5 min a side until cooked through.','Toast the bun; add ketchup, mustard, cucumber and the patty. Apple on the side.']},
-    {t:'Orange & dates',i:[['orange',250,'c'],['dates',20,'c']],also:'',how:['Eat 60–90 minutes before the gym.']},
-    {t:'Beef boti & bread',i:[['beef',160,'p'],['bread',70,'c'],['cucumber',80,'v'],['lemon',10,'s'],['gg',5,'s'],['oil',5,'f']],also:'Salt, black pepper, red chilli',how:['Cube the beef; marinate in lemon, ginger-garlic paste, salt, pepper and chilli (2+ hours).','Cook on a hot griddle with the oil, or thread on skewers, until charred.','Serve with brown bread and cucumber.']}]};
+ A:[{t:'Chicken sandwich',i:[['bread',70,'c'],['chicken',130,'p'],['cucumber',50,'v'],['chilli',10,'c'],['lemon',5,'s'],['oil',3,'f']],also:'Salt, black pepper',how:['Season the chicken with salt, pepper and lemon; cook in a non-stick pan with the measured oil, 5–6 min a side.','Slice it thin.','Toast 2 slices of brown bread, spread the chilli garlic sauce, add the chicken and sliced cucumber.']},
+    {t:'Chicken boti & brown rice',i:[['chicken',170,'p'],['rice',200,'c'],['cucumber',60,'v'],['carrot',50,'v'],['tikka',6,'s'],['lemon',10,'s'],['gg',5,'s'],['oil',5,'f']],also:'Salt, chaat masala',how:['Cube the chicken; marinate overnight in tikka masala, lemon juice and ginger-garlic paste.','Cook on a griddle or pan with the measured oil until charred.','Pack with the brown rice and a cucumber and carrot salad (lemon and chaat masala).']},
+    {t:'Banana & green apple',i:[['banana',120,'c'],['gapple',150,'c']],also:'',how:['Eat 60–90 minutes before the gym.','A black coffee 30–60 minutes before training works well as a pre-workout.']},
+    {t:'Beef steak & white rice',i:[['beef',160,'p'],['wrice',160,'c'],['cucumber',60,'v'],['lemon',10,'s'],['oil',5,'f']],also:'Salt, black pepper',how:['Season the beef with salt, black pepper and lemon.','Sear in a very hot pan with the measured oil, 3–4 min a side; rest 5 min, then slice.','Serve with white basmati rice and cucumber.']}],
+ B:[{t:'Beef qeema on toast',i:[['bread',70,'c'],['mince',130,'p'],['cucumber',40,'v'],['gg',5,'s'],['oil',3,'f']],also:'Salt, red chilli powder, cumin',how:['Brown the qeema in the measured oil with ginger-garlic paste, salt, chilli and cumin; cook until dry.','Pour off any fat left in the pan.','Serve on 2 slices of toasted brown bread with cucumber.']},
+    {t:'Chicken seekh kebab & brown rice',i:[['cseekh',200,'p'],['rice',200,'c'],['cucumber',60,'v'],['lemon',10,'s'],['oil',3,'f']],also:'Salt, green chilli, coriander, garam masala',how:['Mix chicken breast qeema with salt, chopped green chilli, coriander and garam masala.','Shape onto skewers or into long kebabs; grill, or cook in a non-stick pan with the measured oil.','Pack with brown rice, cucumber and lemon.']},
+    {t:'Grapes & banana',i:[['grapes',150,'c'],['banana',100,'c']],also:'',how:['Eat 60–90 minutes before the gym.']},
+    {t:'Grilled chicken & white rice',i:[['chicken',180,'p'],['wrice',160,'c'],['carrot',50,'v'],['cucumber',50,'v'],['tikka',6,'s'],['lemon',10,'s'],['oil',5,'f']],also:'Salt',how:['Marinate the chicken in tikka masala, lemon and salt.','Grill, pan-cook with the measured oil, or air-fry 15 min at 200 °C.','Serve with white basmati rice, carrot and cucumber.']}],
+ C:[{t:'Chicken tikka toast',i:[['bread',70,'c'],['chicken',130,'p'],['tikka',5,'s'],['lemon',5,'s'],['mustard',5,'s'],['oil',3,'f']],also:'Salt',how:['Marinate the chicken in tikka masala and lemon (overnight is best).','Cook in a non-stick pan with the measured oil; slice.','Toast 2 slices of brown bread, spread the mustard, top with the chicken.']},
+    {t:'Beef boti & brown rice',i:[['beef',160,'p'],['rice',200,'c'],['cucumber',60,'v'],['carrot',40,'v'],['lemon',10,'s'],['gg',5,'s'],['oil',5,'f']],also:'Salt, black pepper, red chilli',how:['Cube the beef; marinate in lemon, ginger-garlic paste, salt, pepper and chilli (2+ hours).','Cook on a hot griddle with the measured oil until charred.','Pack with brown rice, cucumber and carrot.']},
+    {t:'Watermelon & orange',i:[['watermelon',350,'c'],['orange',150,'c']],also:'',how:['Eat 60–90 minutes before the gym.']},
+    {t:'Healthy chicken burger',i:[['bun',70,'c'],['chicken',160,'p'],['cucumber',40,'v'],['ketchup',10,'c'],['mustard',5,'s'],['oil',4,'f'],['gapple',150,'c']],also:'Salt, black pepper, garlic powder',how:['Mince the chicken breast (or ask the butcher), season and shape one thick patty.','Cook in the measured oil 5 min a side until cooked through.','Toast the brown bun; add ketchup, mustard, cucumber and the patty. Green apple on the side, no fries.']}],
+ D:[{t:'Chicken toast',i:[['bread',70,'c'],['chicken',150,'p'],['cucumber',40,'v'],['ketchup',10,'c'],['lemon',5,'s'],['oil',3,'f']],also:'Salt, black pepper',how:['Pan-cook the chicken with the measured oil, salt, pepper and lemon; slice.','Toast 2 slices of brown bread.','Top with the chicken, cucumber and a little ketchup.']},
+    {t:'Mutton boti & brown rice',i:[['mutton',170,'p'],['rice',200,'c'],['cucumber',60,'v'],['gg',5,'s'],['oil',4,'f']],also:'Salt, black pepper, red chilli, garam masala',how:['Trim all visible fat. Marinate the mutton in ginger-garlic paste and spices (overnight).','Pressure-cook with a little water until tender, then dry it off in a pan with the measured oil.','Pack with brown rice and cucumber.']},
+    {t:'Cherries & banana',i:[['cherries',150,'c'],['banana',100,'c']],also:'',how:['Eat 60–90 minutes before the gym.']},
+    {t:'Beef seekh kebab & white rice',i:[['bseekh',180,'p'],['wrice',160,'c'],['cucumber',60,'v'],['lemon',10,'s'],['oil',2,'f']],also:'Salt, green chilli, coriander, garam masala',how:['Mix lean beef qeema with salt, green chilli, coriander and garam masala.','Shape onto skewers; grill, or cook in a non-stick pan with the measured oil.','Serve with white basmati rice, cucumber and lemon.']}]};
 const LINES=['Nobody else can do your reps.','The October version of you is built today.','You don’t need motivation. You need the next set.','Hit your protein. Hit your steps. Go to bed.','Show up again. That’s the whole secret.','118 was the starting line, not the story.','Eat the plan, not the craving.','One good day at a time. Today counts.','Strong is built in boring weeks.','Log it. Lift it. Sleep.','The scale moves slowly. Your habits move it.','Every workout is a vote for the new you.','Missed yesterday? Today is the comeback.','Walk more than you think you need to.','Weigh the rice. Trust the plan.','Beat last week by one rep.','Water first, then everything else.','The gym is the easy part. The kitchen decides.','Tired is fine. Quitting isn’t.','You’re not starting over. You’re continuing.','Small plates. Big results.','Do the boring stuff brilliantly.','Your only competition is last week’s you.','Earn the photo you’ll take in October.','Sleep is part of the programme.','Protein at every meal. No exceptions.','A bad workout still beats no workout.','Discipline now, freedom later.','Keep the promise you made on 1 December.','Ansu is coming back. Keep going.'];
 
 
@@ -520,7 +537,7 @@ function buildMeal(def,fac){
 }
 function planFactor(key){let fixed=0,scal=0;PLANS[key].forEach(m=>{const s=splitK(m);fixed+=s.fixed;scal+=s.scal});return clamp((P().kcal-fixed)/Math.max(1,scal),.45,1.6)}
 function fitMeal(def,targetK){const s=splitK(def);return buildMeal(def,s.scal?clamp((targetK-s.fixed)/s.scal,.4,1.8):1)}
-const MC=new Map(),TC=new Map();function bust(){MC.clear();TC.clear()}
+const MC=new Map(),TC=new Map();function bust(){MC.clear();TC.clear();S.ver=(S.ver||0)+1}
 function mealsFor(d){
  const k=planKey(d),sw=(S.days[d]&&S.days[d].swaps)||{};const key=d+'|'+k+'|'+JSON.stringify(sw)+'|'+P().kcal;if(MC.has(key))return MC.get(key);
  const fac=planFactor(k);
@@ -639,17 +656,36 @@ function sheet(html){const s=$('#sheet');s.innerHTML='<div class="grab"></div>'+
 function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');S.ui.sheet=null}
 
 /* ---------- shell ---------- */
-function render(){
- const v=$('#view');
- const f={today:rToday,train:rTrain,food:rFood,progress:rProgress,journey:rJourney}[S.tab];
- let cls='';if(S.lastTab!==S.tab){cls=S.lastTab==null?'fade':(TABS.indexOf(S.tab)>TABS.indexOf(S.lastTab)?'in-r':'in-l')}S.lastTab=S.tab;
- v.innerHTML='<div class="'+cls+'">'+f()+'</div>';
- $('#tabs').firstElementChild.innerHTML=TABS.map(k=>'<button class="tab'+(k===S.tab?' on':'')+'" data-act="tab" data-k="'+k+'" aria-label="'+k+'">'+svg(k)+'<span>'+TITLES[k]+'</span></button>').join('');
- $('#topT').textContent=(S.tab==='today'||S.tab==='food')&&D()!==todayS()?niceL(D()):TITLES[S.tab];
- if(S.tab==='progress')loadPhotos();
- onScroll();
+function stamp(){const h=new Date().getHours();return S.ver+'|'+D()+'|'+todayS()+'|'+(h<12?0:h<17?1:2)}
+const RF={today:()=>rToday(),train:()=>rTrain(),food:()=>rFood(),progress:()=>rProgress(),journey:()=>rJourney()};
+function shell(){
+ if(S.shell)return;S.shell=1;S.scroll={};
+ $('#view').innerHTML=TABS.map(k=>'<section id="v-'+k+'" class="tv" hidden></section>').join('');
+ $('#tabs').firstElementChild.innerHTML=TABS.map(k=>'<button class="tab" data-act="tab" data-k="'+k+'" aria-label="'+TITLES[k]+'"><span class="ti">'+svg(k)+'</span><span>'+TITLES[k]+'</span></button>').join('');
 }
-function go(t){S.tab=t;if(t!=='today'&&t!=='food')S.date=null;try{localStorage.setItem('par-tab',t)}catch(e){}render();window.scrollTo(0,0)}
+function chrome(){
+ document.querySelectorAll('#tabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.k===S.tab));
+ $('#topT').textContent=(S.tab==='today'||S.tab==='food')&&D()!==todayS()?niceL(D()):TITLES[S.tab];
+}
+function render(){
+ shell();const el=$('#v-'+S.tab);
+ el.innerHTML=RF[S.tab]();el.dataset.v=stamp();
+ TABS.forEach(k=>{$('#v-'+k).hidden=k!==S.tab});
+ chrome();if(S.tab==='progress')loadPhotos();onScroll();
+}
+function go(t){
+ shell();
+ if(t===S.tab){render();window.scrollTo({top:0,behavior:'smooth'});return}
+ S.scroll[S.tab]=window.scrollY;
+ const leaveDate=t!=='today'&&t!=='food';S.tab=t;if(leaveDate)S.date=null;
+ try{localStorage.setItem('par-tab',t)}catch(e){}
+ const el=$('#v-'+t);
+ if(el.dataset.v!==stamp()){el.innerHTML=RF[t]();el.dataset.v=stamp()}
+ TABS.forEach(k=>{$('#v-'+k).hidden=k!==t});
+ el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+ chrome();window.scrollTo(0,S.scroll[t]||0);
+ if(t==='progress')loadPhotos();onScroll();
+}
 function onScroll(){$('#top').classList.toggle('on',window.scrollY>52)}
 window.addEventListener('scroll',onScroll,{passive:true});
 function dateBar(){
@@ -696,7 +732,7 @@ function rToday(){
  else out+='<div class="card"><p class="b">All four meals done.</p><p class="sm mut">'+fmt(tot.k)+' of '+fmt(p.kcal)+' kcal, '+Math.round(tot.p)+' g protein.</p></div>';
  if(!dd.weight&&!ph.pre)out+='<button class="btn ghost" data-act="weigh" style="margin-bottom:11px">'+svg('scale','style="width:18px;height:18px"')+'Weigh in · every morning</button>';
  else if(dd.weight)out+='<button class="card between tap" style="width:100%;text-align:left;padding:12px 16px" data-act="weigh"><span class="mut">Weigh-in</span><b class="d" style="font-weight:500">'+dd.weight+' kg</b></button>';
- if(isT)out+='<button class="card between tap" style="width:100%;text-align:left" data-act="coach"><div style="display:flex;gap:12px;align-items:center"><span class="iconbtn" style="color:var(--lime)">'+svg('spark')+'</span><div><p class="b">Ask your coach</p><p class="xs mut">Food, training or progress questions</p></div></div>'+svg('right','style="width:18px;height:18px;color:var(--mut)"')+'</button>';
+ 
  out+='<p class="sm mut" style="text-align:center;margin:8px 10px 0">“'+LINES[((n%LINES.length)+LINES.length)%LINES.length]+'”</p>';
  return out;
 }
@@ -803,11 +839,11 @@ function mealSheet(mk){
 function shopSheet(){
  const d0=D(),days=Array.from({length:7},(_,i)=>addDays(d0,i));const tot={};const also=new Set();
  days.forEach(d=>mealsFor(d).forEach(m=>{m.items.forEach(x=>{tot[x.id]=(tot[x.id]||0)+x.g});(m.also||'').split(/,\s*/).forEach(s=>{const v=s.replace(/\(.*\)/,'').trim();if(v)also.add(v.charAt(0).toUpperCase()+v.slice(1))})}));
- const U={bread:[35,'slice'],bun:[70,'bun'],wrap:[60,'wrap'],banana:[120,'banana'],apple:[170,'apple'],guava:[100,'guava'],orange:[130,'orange'],lemon:[30,'lemon'],dates:[8,'date']};
- const q=(id,g)=>{const F=FOOD[id];const raw=g*(F.raw||1);const u=U[id];const w=raw>=1000?r1(raw/1000)+' kg':Math.round(raw)+' g';if(u){const n=Math.ceil(raw/u[0]);return n+' '+u[1]+(n===1?'':'s')+' <span class="xs dim">('+w+')</span>'}if(id==='oil')return w+' <span class="xs dim">(~'+Math.round(raw/4.5)+' tsp)</span>';return w};
+ const U={bread:[35,'slice'],bun:[70,'bun'],banana:[120,'banana'],gapple:[150,'green apple'],orange:[130,'orange'],lemon:[30,'lemon']};
+ const q=(id,raw)=>{const F=FOOD[id];const u=U[id];const w=raw>=1000?r1(raw/1000)+' kg':Math.round(raw)+' g';if(u){const n=Math.ceil(raw/u[0]);return n+' '+u[1]+(n===1?'':'s')+' <span class="xs dim">('+w+')</span>'}if(id==='oil')return w+' <span class="xs dim">(~'+Math.round(raw/4.5)+' tsp)</span>';return w};
  const cats=['Meat','Carbs','Fruit & salad','Sauces & spices','Pantry'];
  sheet('<div class="between"><div><p class="lbl" style="margin:0">'+nice(d0)+' – '+nice(addDays(d0,6))+'</p><p class="d" style="font-size:26px">Shopping list</p></div><button class="pill grey" data-act="close">Close</button></div><p class="xs mut" style="margin:6px 0 12px">For your next 7 days of meals (including any swaps). Meat is listed raw (it shrinks about 25–30% when cooked); rice and pasta are listed dry.</p>'+
- cats.map(c=>{const ids=Object.keys(tot).filter(id=>FOOD[id].cat===c);if(!ids.length)return '';return '<p class="sec">'+c+'</p><div class="card" style="padding:4px 15px"><div class="lst">'+ids.map(id=>'<div class="between"><span>'+FOOD[id].buy+'</span><b style="font-weight:600;white-space:nowrap;text-align:right">'+q(id,tot[id])+'</b></div>').join('')+'</div></div>'}).join('')+
+ (()=>{const G={};Object.keys(tot).forEach(id=>{const F=FOOD[id];const g=G[F.buy]||(G[F.buy]={id,cat:F.cat,raw:0});g.raw+=tot[id]*(F.raw||1)});return cats.map(c=>{const gs=Object.keys(G).filter(b=>G[b].cat===c);if(!gs.length)return '';return '<p class="sec">'+c+'</p><div class="card" style="padding:4px 15px"><div class="lst">'+gs.map(b=>'<div class="between"><span>'+b+'</span><b style="font-weight:600;white-space:nowrap;text-align:right">'+q(G[b].id,G[b].raw)+'</b></div>').join('')+'</div></div>'}).join('')})()+
  (also.size?'<p class="sec">Seasonings</p><div class="card"><p class="sm">'+[...also].map(esc).join(', ')+'</p></div>':'')+
  '<p class="xs dim">Buy meat for 3–4 days at a time and freeze the rest; marinate the night before to save time.</p>');
 }
@@ -990,7 +1026,7 @@ function guideSheet(first){
  sheet((first?'<div style="text-align:center;margin:4px 0 10px">'+LOGO.replace('<svg','<svg style="width:60px;height:60px"')+'</div>':'')+'<p class="d" style="font-size:26px;'+(first?'text-align:center':'')+'">'+(first?'Welcome, '+esc(P().name):'How to use the app')+'</p><p class="sm mut" style="margin:4px 0 12px;'+(first?'text-align:center':'')+'">Your daily routine, and how often to log each thing.</p>'+
  '<div class="card guide">'+
  row('Every morning','Weigh in after the toilet, before food or water. Log last night’s sleep.')+
- row('Through the day','Tick each meal when you eat it; tap a meal for the recipe. Tap + for every 250 ml glass of water (14 glasses = 3.5 L).')+
+ row('Through the day','Tick each meal when you eat it; tap a meal for the recipe to give your cook. Lunch is packed from home. Tap + for every 250 ml glass of water (14 glasses = 3.5 L).')+
  row('Gym days (5 a week)','Start the workout, enter kg and reps for every set and tick it; the rest timer starts on its own. Finish with the cardio.')+
  row('Rest days (2 a week)','An easy 30–45 minute walk. Log it under Cardio & walks.')+
  row('Every night','Steps and calories burned from your Fitbit or Whoop. Check the day’s food is all ticked.')+
@@ -1056,7 +1092,7 @@ async function doRestore(){
 }
 
 /* ---------- coach ---------- */
-const COACH_RULES='You are the in-app coach inside "Project Ansu Returns", the personal fitness app of Zain (nickname Ansu), 23, 5′8″, based in Karachi. You are a TOUGH-LOVE coach, which he asked for: direct, demanding and no sugar-coating. Call out excuses, missed workouts and off-plan eating plainly, hold him to his targets, and push him to do better, but stay respectful: never insult him, never shame his body or weight, and give credit when it is earned.\n\nHis plan: start 1 Dec 2026 at 118 kg, goal 75 kg by 31 Oct 2027. 1,800 kcal, about 160 g protein a day, 3 meals + 1 snack weighed in grams from 4 rotating day plans (A–D) built from chicken, lean beef, brown rice, brown bread, buns, wraps, spaghetti and fruit. In Karachi he can’t easily get low-calorie sauces or light mayo, so suggest regular sauces in small measured amounts, spices, lemon and marinades instead. Commercial gym 5 evenings a week, rotation Push / Pull / Legs / Upper / Lower. Cardio: incline walk after every session (15 min in Phase 1 rising to 30), bike or rower intervals after upper-body days from Phase 2, jump rope only from Phase 5, easy 30–45 min walks on rest days, 150+ cardio minutes a week. Daily step goal 10,000. Six 8-week phases: Foundation, Build, Strength, Power, Shred, Final cut.\nFood he eats: grilled chicken, beef, brown rice, bread, buns, wraps, spaghetti, fruit, cucumber and carrot. He does NOT eat other vegetables, potatoes, eggs, milk, yogurt, cheese, whey or fish, so never suggest them.\n\nRules: plain simple English, punchy and short (under 150 words unless he asks for more), concrete numbers when useful, use his logged data below when relevant and say when data is missing. Never suggest eating under 1,500 kcal a day or extreme methods. For pain, injury, dizziness, chest pain or anything medical, tell him to stop that exercise and see a doctor or physio. Don’t claim to see anything not in the data. If his message contains data pasted from his phone app, treat that as his real, up-to-date data.';
+const COACH_RULES='You are the in-app coach inside "Project Ansu Returns", the personal fitness app of Zain (nickname Ansu), 23, 5′8″, based in Karachi. You are a TOUGH-LOVE coach, which he asked for: direct, demanding and no sugar-coating. Call out excuses, missed workouts and off-plan eating plainly, hold him to his targets, and push him to do better, but stay respectful: never insult him, never shame his body or weight, and give credit when it is earned.\n\nHis plan: start 1 Dec 2026 at 118 kg, goal 75 kg by 31 Oct 2027. 1,800 kcal, about 160 g protein a day, 3 meals + 1 snack weighed in grams from 4 rotating day plans (A–D), all home-cooked by his cook: breakfast after his 9 am weigh-in, lunch packed for work, a fruit snack before the gym, dinner after. He has committed to no eating out or ordering in, and no fast food. Meals are simple: boneless chicken breast, lean beef, beef qeema, home-made chicken or beef seekh kebabs, lean mutton, with brown rice or white basmati rice, brown bread, and an occasional healthy home-made burger or sandwich. Fruits he eats: banana, green apple, watermelon, orange, grapes and cherries only. He drinks black coffee and water. In Karachi he can’t easily get low-calorie sauces or light mayo, so suggest regular sauces in small measured amounts, spices, lemon and marinades instead. Commercial gym 5 evenings a week, rotation Push / Pull / Legs / Upper / Lower. Cardio: incline walk after every session (15 min in Phase 1 rising to 30), bike or rower intervals after upper-body days from Phase 2, jump rope only from Phase 5, easy 30–45 min walks on rest days, 150+ cardio minutes a week. Daily step goal 10,000. Six 8-week phases: Foundation, Build, Strength, Power, Shred, Final cut.\nFood he eats: grilled chicken, beef, brown rice, bread, buns, wraps, spaghetti, fruit, cucumber and carrot. He does NOT eat other vegetables, potatoes, eggs, milk, yogurt, cheese, whey, fish, daal, chana, lobia, oats, roti or sweet potato, or fruits other than those listed, so never suggest them. Training priorities: chest and arms, back and shoulders, core and waist. He dislikes lunges, so never suggest them.\n\nRules: plain simple English, punchy and short (under 150 words unless he asks for more), concrete numbers when useful, use his logged data below when relevant and say when data is missing. Never suggest eating under 1,500 kcal a day or extreme methods. For pain, injury, dizziness, chest pain or anything medical, tell him to stop that exercise and see a doctor or physio. Don’t claim to see anything not in the data. If his message contains data pasted from his phone app, treat that as his real, up-to-date data.';
 function coachContext(){
  const p=P(),t=todayS(),ph=phaseOf(t);const last14=Array.from({length:14},(_,i)=>addDays(t,-13+i)).filter(d=>S.days[d]);
  const dayLines=last14.map(d=>{const x=S.days[d],tt=dayTotals(d);return d+': '+Math.round(tt.k)+' kcal, '+Math.round(tt.p)+' g protein'+(x.water?', water '+r1(x.water/1000)+' L':'')+(x.steps!=null?', steps '+x.steps:'')+(x.sleep!=null?', sleep '+x.sleep+' h':'')+(x.burned!=null?', burned '+x.burned+' kcal':'')+(cardioMin(d)?', cardio '+cardioMin(d)+' min':'')+(x.weight?', weight '+x.weight+' kg':'')+((x.extras||[]).length?', extras: '+x.extras.map(e=>e.n).join('; '):'')}).join('\n');
@@ -1226,7 +1262,8 @@ document.addEventListener('change',e=>{if(e.target.id!=='restin'||!e.target.file
 document.addEventListener('change',async e=>{if(e.target.id!=='phin'||!e.target.files||!e.target.files[0])return;const file=e.target.files[0];toast('Saving photo…');
  try{let d=await toJpeg(file,720,.72);if(d.length>230000)d=await toJpeg(file,600,.6);if(d.length>240000){toast('That photo is too large.');return}
   await Store.photos();const t=todayS();const ph={id:'p'+Date.now(),date:t,w:S.days[t]&&S.days[t].weight||null,data:d};S.photos.push(ph);Store.savePhoto(ph);render();toast('Photo saved')}catch(err){toast('Couldn’t read that photo.')}});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){Store.flushAll();if(S.mode!=='cloud')Store.saveLocal()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){Store.flushAll();if(S.mode!=='cloud')Store.saveLocal()}else if(S.shell&&!$('#sheet').classList.contains('on')){S.ver=(S.ver||0)+1;render()}});
+$('#scrim').addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 /* swipe down to close sheets */
 {const sh=$('#sheet');let sy=null,dy=0;
  sh.addEventListener('touchstart',e=>{if(sh.scrollTop<=0){sy=e.touches[0].clientY;dy=0}else sy=null},{passive:true});
