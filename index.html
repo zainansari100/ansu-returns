@@ -468,6 +468,8 @@ const LINES=['Nobody else can do your reps.','The October version of you is buil
 
 
 const STANDALONE=true;
+const BUILD='20261201001657';
+async function checkUpdate(){if(!STANDALONE||BUILD==='dev')return;try{const r=await fetch('./index.html?u='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!(P()&&P().active)&&!$('#sheet').classList.contains('on')){try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();reg&&reg.update()}catch(e){}location.reload()}}catch(e){}}
 const CLAUDE_URL='https://claude.ai/artifact/S7V4ae5gJXH9y6mkkAh5an';
 const IDB={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{const r=indexedDB.open('par',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
  async all(){const db=await this.open();return new Promise((res,rej)=>{const q=db.transaction('photos').objectStore('photos').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)})},
@@ -1714,7 +1716,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='restin'||!e.target.file
 document.addEventListener('change',async e=>{if(e.target.id!=='phin'||!e.target.files||!e.target.files[0])return;const file=e.target.files[0];toast('Saving photo…');
  try{let d=await toJpeg(file,720,.72);if(d.length>230000)d=await toJpeg(file,600,.6);if(d.length>240000){toast('That photo is too large.');return}
   await Store.photos();const t=todayS();const ph={id:'p'+Date.now(),date:t,w:S.days[t]&&S.days[t].weight||null,data:d};S.photos.push(ph);Store.savePhoto(ph);render();toast('Photo saved')}catch(err){toast('Couldn’t read that photo.')}});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){Store.flushAll();if(S.mode!=='cloud')Store.saveLocal()}else if(S.shell&&!$('#sheet').classList.contains('on')){S.ver=(S.ver||0)+1;render()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate();if(document.visibilityState==='hidden'){Store.flushAll();if(S.mode!=='cloud')Store.saveLocal()}else if(S.shell&&!$('#sheet').classList.contains('on')){S.ver=(S.ver||0)+1;render()}});
 $('#scrim').addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 /* swipe down to close sheets */
 {const sh=$('#sheet');let sy=null,dy=0;
@@ -1737,6 +1739,7 @@ $('#scrim').addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
  if(S.mode!=='cloud'&&!STANDALONE)setTimeout(()=>toast('Saving on this device only'),900);
  if(!STANDALONE&&location.hash==='#coach'){let n=0;const iv=setInterval(()=>{if(S.sample||++n>40){clearInterval(iv);if(S.sample)openCoach()}},250)}
  if(STANDALONE&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+ setTimeout(checkUpdate,1500);
 })();
 }
 </script>
