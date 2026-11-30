@@ -225,6 +225,43 @@ html,body,*{touch-action:manipulation}
 .tab.on .ti{background:rgba(184,255,60,.14)}
 .tab:active .ti{background:rgba(184,255,60,.22)}
 @media (prefers-reduced-motion:reduce){.tv.show{animation:none}#sheet{transition:none}}
+
+/* ---------- v8 life ---------- */
+.goals{margin-top:10px;border-top:1px solid var(--line)}
+.goal{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:9px 2px;border-bottom:1px solid var(--line);color:inherit}
+.goal:last-child{border-bottom:0}
+.goal .gt{flex:1;min-width:0;display:flex;flex-direction:column}
+.goal .gt b{font-weight:600;font-size:14.5px}
+.goal .gt span{font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.goal.ok .gt b{color:var(--mut)}
+.tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:2px 6px;flex:none}
+.tag.must{color:var(--ink);border-color:#3A4A3D}
+.tag.bonus{color:var(--lime);border-color:rgba(184,255,60,.4)}
+.dayring{width:64px;height:64px;border-radius:50%;border:5px solid var(--c);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 22px -6px var(--c)}
+.dayring b{font-family:'Oswald',Arial,sans-serif;font-size:11px;letter-spacing:.2px;color:var(--c)}
+.wstrip{display:flex;gap:4px;margin-top:10px}
+.wstrip button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 7px;border-radius:12px;background:var(--s2);border:1px solid transparent;font-size:11px;color:var(--mut)}
+.wstrip button b{font-family:'Oswald',Arial,sans-serif;font-size:16px;color:var(--ink);font-weight:500}
+.wstrip button.on{border-color:var(--lime);background:var(--limebg)}
+.wstrip button.on span{color:var(--lime)}
+.tline{display:flex;flex-direction:column;gap:6px}
+.trow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:9px 12px 9px 8px;color:inherit}
+.trow .tt{width:54px;flex:none;font-size:11.5px;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
+.trow .tb{width:4px;align-self:stretch;border-radius:3px;flex:none}
+.trow .tc{flex:1;min-width:0;display:flex;flex-direction:column}
+.trow .tc b{font-weight:600;font-size:14.5px}
+.trow .tc span{font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trow.now{border-color:var(--lime);background:linear-gradient(160deg,#1C2C12 0%,#0F1411 72%)}
+.trow.past{opacity:.6}
+.trow.slp{background:transparent}
+.trow.task{background:transparent;border-style:dashed}
+.task{padding:9px 0!important;gap:11px;align-items:center}
+.task .chk{border-width:2px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal .cd{aspect-ratio:1;border-radius:9px;background:var(--s2);font-size:12px;font-weight:600;color:var(--mut);display:flex;align-items:center;justify-content:center}
+.cal .cd:disabled{opacity:.35}
+.cal .cd.t{outline:2px solid var(--ink);outline-offset:-2px}
+.nowc .lbl{color:var(--mut)}
 </style>
 </head>
 <body>
@@ -295,7 +332,13 @@ const IC={
  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
  scale:'<rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8.5 10a4.5 4.5 0 0 1 7 0M12 10l1.5-2"/>',
  cart:'<path d="M3 4h2l2.5 11h10L20 7H6.5"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
- trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'
+ trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+ plan:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M8 17h6"/>',
+ study:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/>',
+ book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ check2:'<path d="M5 12l5 5 9-10"/>',
+ trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>'
 };
 const svg=(k,extra)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'+(extra||'')+'>'+IC[k]+'</svg>';
 const LOGO='<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#0F1411"/><circle cx="50" cy="50" r="33" fill="none" stroke="#1F2921" stroke-width="9"/><path d="M50 17 A33 33 0 1 1 21.4 66.5" fill="none" stroke="#B8FF3C" stroke-width="9" stroke-linecap="round"/><text x="50" y="61" text-anchor="middle" font-family="Oswald,Arial" font-weight="700" font-size="31" fill="#EEF4EC">AR</text></svg>';
@@ -431,9 +474,10 @@ const IDB={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{const
  async put(x){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('photos','readwrite');t.objectStore('photos').put(x);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})},
  async del(id){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('photos','readwrite');t.objectStore('photos').delete(id);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}};
 /* ---------- state ---------- */
-const DEF={name:'Ansu',startDate:'2026-12-03',startWeight:119,goalWeight:75,goalDate:'2027-10-31',kcal:1800,protein:160,carbs:185,fat:48,waterMl:3500,sleepH:7.5,stepsGoal:10000,heightCm:173,swaps:{},notes:{},active:null,seen:{},v:7};
-const TABS=['today','train','food','progress','journey'];
-const TITLES={today:'Today',train:'Train',food:'Food',progress:'Progress',journey:'Journey'};
+const DEF={name:'Ansu',startDate:'2026-12-03',startWeight:119,goalWeight:75,goalDate:'2027-10-31',kcal:1800,protein:160,carbs:185,fat:48,waterMl:3500,sleepH:7.5,stepsGoal:10000,heightCm:173,swaps:{},notes:{},active:null,seen:{},v:8};
+const TABS=['today','plan','train','food','study','progress','journey'];
+const NAV=['today','plan','train','food','study'];
+const TITLES={today:'Today',plan:'Plan',train:'Train',food:'Food',study:'Study',progress:'Progress',journey:'Journey'};
 const S={P:null,days:{},W:[],photos:null,tab:'today',lastTab:null,date:null,mode:'local',sample:null,dict:null,chat:[],ui:{range:'all',open:null,sel:[]}};
 const P=()=>S.P;
 const day=d=>S.days[d]||(S.days[d]={meals:{},extras:[],water:0,steps:null,sleep:null,weight:null,plan:null});
@@ -652,23 +696,23 @@ function doUndo(){
  if(u.ph&&S.photos){const nowP=new Set(S.photos.map(x=>x.id));u.ph.forEach(x=>{if(!nowP.has(x.id))Store.savePhoto(x)});S.photos=u.ph}
  $('#toast').classList.remove('on');closeSheet();render();
 }
-function sheet(html){const s=$('#sheet');s.innerHTML='<div class="grab"></div>'+html;s.classList.add('on');$('#scrim').classList.add('on');s.scrollTop=0}
+function sheet(html){S.ui.blk=null;const s=$('#sheet');s.innerHTML='<div class="grab"></div>'+html;s.classList.add('on');$('#scrim').classList.add('on');s.scrollTop=0}
 function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');S.ui.sheet=null}
 
 /* ---------- shell ---------- */
 function stamp(){const h=new Date().getHours();return S.ver+'|'+D()+'|'+todayS()+'|'+(h<12?0:h<17?1:2)}
-const RF={today:()=>rToday(),train:()=>rTrain(),food:()=>rFood(),progress:()=>rProgress(),journey:()=>rJourney()};
+const RF={today:()=>rToday(),plan:()=>rPlan(),train:()=>rTrain(),food:()=>rFood(),study:()=>rStudy(),progress:()=>rProgress(),journey:()=>rJourney()};
 function shell(){
  if(S.shell)return;S.shell=1;S.scroll={};
  $('#view').innerHTML=TABS.map(k=>'<section id="v-'+k+'" class="tv" hidden></section>').join('');
- $('#tabs').firstElementChild.innerHTML=TABS.map(k=>'<button class="tab" data-act="tab" data-k="'+k+'" aria-label="'+TITLES[k]+'"><span class="ti">'+svg(k)+'</span><span>'+TITLES[k]+'</span></button>').join('');
+ $('#tabs').firstElementChild.innerHTML=NAV.map(k=>'<button class="tab" data-act="tab" data-k="'+k+'" aria-label="'+TITLES[k]+'"><span class="ti">'+svg(k)+'</span><span>'+TITLES[k]+'</span></button>').join('');
 }
 function chrome(){
- document.querySelectorAll('#tabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.k===S.tab));
+ document.querySelectorAll('#tabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.k===S.tab||(!NAV.includes(S.tab)&&b.dataset.k==='today')));
  $('#topT').textContent=(S.tab==='today'||S.tab==='food')&&D()!==todayS()?niceL(D()):TITLES[S.tab];
 }
 function render(){
- shell();const el=$('#v-'+S.tab);
+ shell();lockDays();const el=$('#v-'+S.tab);
  el.innerHTML=RF[S.tab]();el.dataset.v=stamp();
  TABS.forEach(k=>{$('#v-'+k).hidden=k!==S.tab});
  chrome();if(S.tab==='progress')loadPhotos();onScroll();
@@ -693,6 +737,313 @@ function dateBar(){
  return '<div class="datebar"><button class="nav" data-act="day" data-v="-1" aria-label="Previous day"'+(d<=min?' disabled':'')+'>'+svg('left')+'</button><div style="text-align:center"><p class="b">'+(d===t?'Today':d===addDays(t,-1)?'Yesterday':niceL(d))+'</p>'+(d!==t?'<button class="xs lime b" data-act="day" data-v="0">Back to today</button>':'<p class="xs mut">'+niceL(d)+'</p>')+'</div><button class="nav" data-act="day" data-v="1" aria-label="Next day"'+(d>=t?' disabled':'')+'>'+svg('right')+'</button></div>';
 }
 
+/* ---------- SQE1 plan (from the SQE1 Study Planner sheet) ---------- */
+const SQ0='2026-11-19';
+const SQX={'#RV':'Review day: re-read this week’s notes + redo the questions you got wrong','#CU':'CATCH-UP WEEK: behind? Finish what you missed. On track? Work ahead on the next chapters.','#M1':'Mock exam: full FLK1 paper, timed','#M2':'Mock exam: full FLK2 paper, timed','#GM':'Go through yesterday’s mock: why you got each one wrong','#Q1':'Practice questions: FLK1 part 1 (Business, Disputes, Legal Services)','#Q2':'Practice questions: FLK1 part 2 (Contract, Tort, Legal System)','#Q3':'Practice questions: FLK2 part 1 (Trusts, Land, Wills, Accounts)','#Q4':'Practice questions: FLK2 part 2 (Property, Criminal Law, Criminal Practice)','#V1':'Revise your notes: Trusts + Land Law','#V2':'Revise your notes: Wills + Accounts','#V3':'Revise your notes: Property Practice','#V4':'Revise your notes: Criminal Law + Criminal Practice','#V5':'Revise your notes: Business Law','#V6':'Revise your notes: Dispute Resolution + Legal Services','#V7':'Revise your notes: Contract + Tort','#V8':'Revise your notes: Legal System + Constitutional Law','#E1':'FLK1 EXAM WEEK: light revision until your exam day','#E2':'FLK2 EXAM WEEK: light revision until your exam day'};
+const SQP=['Contract: Ch 1, 2, then start Ch 3','R','#RV~To do: Chase the 8 missing new books','#CHContract: finish Ch 3, then Ch 4, 5, 6, 7','Contract: Ch 8, 9','Contract: Ch 10, 11','Contract: Ch 12, 13','Tort: Ch 1, 2','R','#RV~Write your 1-page summary of Contract','#CHTort: Ch 3, 4, 5','Tort: Ch 6, 7',
+'Tort: Ch 8','Tort: Ch 9, 10','Tort: Ch 11, then start Ch 12','R','#RV~Also 20 questions on Contract','#CHTort: finish Ch 12^Criminal Law: Ch 1, then start Ch 2','Criminal Law: finish Ch 2, then start Ch 3','Criminal Law: finish Ch 3, then start Ch 4','Criminal Law: finish Ch 4, then Ch 5','Criminal Law: Ch 6','R','#RV~Write your 1-page summary of Tort~Also 20 questions on Contract','#CHCriminal Law: Ch 7, 8, 9','Criminal Law: Ch 10, then start Ch 11','Criminal Law: finish Ch 11^Legal System: start Ch 1','Legal System: finish Ch 1, then Ch 2','Legal System: Ch 3','R','#RV~Write your 1-page summary of Criminal Law~Also 20 questions on Tort','#CHLegal System: Ch 4, 5, then start Ch 6','Legal System: finish Ch 6, then start Ch 7','Legal System: finish Ch 7, then start Ch 8','Legal System: finish Ch 8, then start Ch 9','Legal System: finish Ch 9, then start Ch 10','R','#RV~Also 20 questions on Criminal Law','#CU','#CU','#CU','#CU','#CU',
+'R','#RV~Also 20 questions on Contract','#CHLegal System: finish Ch 10, then Ch 11^Constitutional Law: Ch 1, then start Ch 2','Constitutional Law: finish Ch 2','Constitutional Law: Ch 3, then start Ch 4','Constitutional Law: finish Ch 4','Constitutional Law: Ch 5, then start Ch 6','R','#RV~Write your 1-page summary of Legal System~Also 20 questions on Tort','#CHConstitutional Law: finish Ch 6, then Ch 7, then start Ch 8','Constitutional Law: more of Ch 8','Constitutional Law: finish Ch 8, then Ch 9','Constitutional Law: Ch 10','Trusts: Introduction, then start Ch 1','R','#RV~Write your 1-page summary of Constitutional Law~Also 20 questions on Legal System','#CHTrusts: finish Ch 1, then Ch 2, 3, 4, then start Ch 5','Trusts: finish Ch 5, then Ch 6','Trusts: Ch 7, 8, then start Ch 9','Trusts: finish Ch 9, then Ch 10, then start Ch 11','Trusts: finish Ch 11, then Ch 12','R','#RV~Also 20 questions on Constitutional Law','#CHTrusts: Ch 13, 14^Land Law: start Ch 1','Land Law: finish Ch 1, then start Ch 2','Land Law: finish Ch 2, then start Ch 3','Land Law: finish Ch 3, then Ch 4','Land Law: Ch 5, then start Ch 6','R','#RV~Write your 1-page summary of Trusts~Also 20 questions on Criminal Law','#CHLand Law: finish Ch 6, then Ch 7, 8, then start Ch 9',
+'Land Law: finish Ch 9^Wills: start Ch 1','Wills: finish Ch 1, then Ch 2','Wills: Ch 3, then start Ch 4','Wills: finish Ch 4, then start Ch 5','R','#RV~Write your 1-page summary of Land Law~Also 20 questions on Trusts~To do: Check if July exam booking is open','#CHWills: finish Ch 5, then Ch 6, then start Ch 7','Wills: finish Ch 7, then start Ch 8','Wills: finish Ch 8','Wills: Ch 9','Wills: Ch 10^Ethics: Ch 1','R','#RV~Write your 1-page summary of Wills~Also 20 questions on Land Law','#CHEthics: Ch 2, 3, 4, then start Ch 5','Ethics: finish Ch 5, then Ch 6','Ethics: Ch 7, 8','Ethics: Ch 9, 10','Accounts: Ch 1, then start Ch 2','R','#RV~Write your 1-page summary of Ethics~Also 20 questions on Wills','#CHAccounts: finish Ch 2, then Ch 3, then start Ch 4','Accounts: finish Ch 4, then start Ch 5','Accounts: finish Ch 5, then Ch 6','Accounts: Ch 7','Accounts: Ch 8, 9','R','#RV~Also 20 questions on Ethics','#CU',
+'#CU','#CU','#CU','#CU','R','#RV~Also 20 questions on Contract~To do: Book the exam if not done','#CHAccounts: Ch 10^Property Practice: Ch 1','Property Practice: start Ch 2','Property Practice: finish Ch 2, then Ch 3','Property Practice: start Ch 4','Property Practice: finish Ch 4, then start Ch 5','R','#RV~Write your 1-page summary of Accounts~Also 20 questions on Tort','#CHProperty Practice: finish Ch 5, then Ch 6','Property Practice: Ch 7, then start Ch 8','Property Practice: finish Ch 8, then Ch 9','Property Practice: Ch 10^Criminal Practice: start Ch 1','Criminal Practice: more of Ch 1','R','Law update check with Claude (what changed since May 2026)~Write your 1-page summary of Property Practice','#CHCriminal Practice: finish Ch 1, then Ch 2, 3, then start Ch 4','Criminal Practice: finish Ch 4, then start Ch 5','Criminal Practice: finish Ch 5, then start Ch 6','Criminal Practice: finish Ch 6, then start Ch 7','Criminal Practice: finish Ch 7, then start Ch 8','R','#RV~Also 20 questions on Accounts','#CHCriminal Practice: finish Ch 8, then start Ch 9','Criminal Practice: more of Ch 9','Criminal Practice: finish Ch 9, then start Ch 10','Criminal Practice: finish Ch 10',
+'Criminal Practice: start Ch 11','R','#RV~Also 20 questions on Property Practice~To do: Ask work for leave: both exam days, 2–3 days before FLK1, and the days between FLK1 and FLK2','#CHCriminal Practice: finish Ch 11, then Ch 12, 13^Business Law: start Ch 1','Business Law: finish Ch 1','Business Law: start Ch 2','Business Law: finish Ch 2, then start Ch 3','Business Law: finish Ch 3','R','#RV~Write your 1-page summary of Criminal Practice~Also 20 questions on Legal System~To do: Start police character certificate','#CU','#CU','#CU','#CU','#CU','R','#RV~Also 20 questions on Criminal Practice','#CHBusiness Law: Ch 4, then start Ch 5','Business Law: finish Ch 5, then start Ch 6','Business Law: finish Ch 6, then start Ch 7','Business Law: finish Ch 7, then start Ch 8','Business Law: more of Ch 8','R','#RV~Also 20 questions on Constitutional Law','#CHBusiness Law: finish Ch 8, then Ch 9, then start Ch 10','Business Law: finish Ch 10','Business Law: Ch 11, then start Ch 12','Business Law: more of Ch 12','Business Law: finish Ch 12^Dispute Resolution: start Ch 1','R',
+'#RV~Write your 1-page summary of Business Law~Also 20 questions on Criminal Law','#CHDispute Resolution: finish Ch 1, then Ch 2, then start Ch 3','Dispute Resolution: finish Ch 3, then start Ch 4','Dispute Resolution: finish Ch 4, then start Ch 5','Dispute Resolution: finish Ch 5, then start Ch 6','Dispute Resolution: finish Ch 6, then start Ch 7','R','#RV~Also 20 questions on Business Law','#CHDispute Resolution: finish Ch 7, then start Ch 8','Dispute Resolution: finish Ch 8, then start Ch 9','Dispute Resolution: finish Ch 9, then start Ch 10','Dispute Resolution: finish Ch 10, then start Ch 11','Dispute Resolution: finish Ch 11, then start Ch 12','R','#RV~Also 20 questions on Trusts','#CHDispute Resolution: finish Ch 12^Legal Services: Ch 1, 2, then start Ch 3','Legal Services: finish Ch 3, then start Ch 4','Legal Services: finish Ch 4, then Ch 5, then start Ch 6','Legal Services: finish Ch 6, then start Ch 7','Legal Services: finish Ch 7, then Ch 8','R','All material done! Write your 1-page summaries of Dispute Resolution and Legal Services, then make ONE list of all tax rates, time limits and key figures','#M1','#GM','#Q1','#Q2','#Q3','R','#Q4','#M2','#GM',
+'#Q1','#Q2','#Q3','R','#Q4','#M1','#GM','#Q1','#Q2','#Q3','R','#Q4','#M2','#GM','#V1','#V2','#V3','R','#V4','#M2','#GM','#V1','#V2','#V3','R','#V4','#M1','#GM','#V5','#V6',
+'#V7','R','#V8','#M1','#GM','#V5','#V6','#V7','R','#V8','Light revision only. Early night.','#E1','#E1','#E1','#E1','#E1','Revise FLK2 notes','Revise FLK2 notes','#E2','#E2','#E2','#E2','#E2'];
+const SQEND=addDays(SQ0,SQP.length-1);
+const FLK1='2027-07-12',FLK2D='2027-07-19';
+const SUBJ=[['Contract',1,['Agreement','Intention to Create Legal Relations','Consideration','Parties','Capacity','Contents','Exemption Clauses','Damages','Equitable and Other Remedies','Termination','Misrepresentation','Duress and Undue Influence','Mistake and Illegality']],
+['Tort',1,['Negligence: Duty of Care','Negligence: Breach of Duty','Negligence: Causation','Negligence: Pure Economic Loss','Negligence: Pure Psychiatric Harm','Negligence: Employers’ Liability','Defences','Remedies for Personal Injury and Death','Vicarious Liability','Occupiers’ Liability','Product Liability','Nuisance']],
+['Criminal Law',2,['Actus Reus','Mens Rea','Assaults','Homicide I: Murder and Partial Defences','Homicide II: Involuntary Manslaughter','Property Offences','Fraud','Criminal Damage','Defences','Attempts','Parties to a Crime']],
+['Legal System',1,['Introduction and Sources of Law','Sources of Law','Development of Case Law','Legislation and Acts of Parliament','Statutory Interpretation','Judiciary and Court Personnel','Civil Courts, Appeals and Jurisdiction','Criminal Courts, Appeals and Jurisdiction','Civil Case Law and Precedent','Criminal Case Law and Precedent','Consolidation']],
+['Constitutional Law',1,['Constitutional Fundamentals and Sources','Parliament and Parliamentary Sovereignty','Devolution','Legitimacy, Separation of Powers and Rule of Law','Public Order Law','Grounds of Judicial Review','Judicial Review: Procedure and Remedies','European Convention on Human Rights','Human Rights Act 1998','Retained EU Law / Assimilated Law']],
+['Trusts',2,['Express Trusts: Declaration of Trust','Express Trusts: Constitution of Trusts','Beneficial Entitlement','Charitable and Non-Charitable Purpose Trusts','Resulting Trusts','Trusts of the Family Home','Trustees: Appointment, Removal and Retirement','Trustee Powers: Maintenance and Advancement','Trustees’ Duties When Running a Trust','Trustee Duties: Investment','Fiduciary Duties','Remedies Against Trustees: Personal Claims','Remedies Against Trustees: Proprietary Claims','Remedies Against Third Parties']],
+['Land Law',2,['The Nature of Land','Co-ownership and Trusts','Easements','Freehold Covenants','Mortgages','Leases','Unregistered Land','Registered Land','Consolidation']],
+['Wills',2,['Validity of Wills and How Property Passes on Death','Establishing Entitlement','Revocation, Additions and Alterations','Intestacy','Will Drafting','Inheritance Tax','Family Provision and Post-death Variations','Obtaining the Grant of Representation','Dealing with the Estate','Rights of Beneficiaries and Liabilities of PRs']],
+['Ethics',2,['Ethics and Regulation','SRA Principles','Obtaining Instructions','The Retainer','Client Care and Costs','Confidentiality','Conflicts','Undertakings','Duties to the Court and Third Parties','Duties to the SRA and Compliance']],
+['Accounts',2,['Double Entry and the SRA Accounts Rules','Client Money and Client Accounts','Common Accounting Entries','Transfers and Mixed Receipts','VAT','Special Accounting Entries','Interest','Property Transactions','Joint Accounts and Third Party Managed Accounts','Compliance']],
+['Property Practice',2,['Structure of a Freehold Transaction','Investigation of Title','Pre-contract Searches and Enquiries','Exchange of Contracts','Completion','Structure and Content of a Lease','Grant of a Lease or Underlease','Assignment of a Lease','Remedies for Breach of Lease Covenants','Lease Termination and Business Tenancies']],
+['Criminal Practice',2,['Police Station and Interviews','Identification Procedures','Charging the Suspect','Vulnerable Clients','First Hearings in the Magistrates’ Court','Plea Before Venue and Allocation','Bail','Case Management and Pre-trial Hearings','Admitting and Excluding Evidence','Trial Procedure','Sentencing','Appeals','Youth Court']],
+['Business Law',1,['Types of Business','Company Decision-making, Officers and Shareholders','Directors','Equity Finance','Debt Finance','Partnership','Trading Profits and VAT','Insolvency','Income Tax','Capital Gains Tax','Corporation Tax','Accounts and Regulation']],
+['Dispute Resolution',1,['Options for Dispute Resolution','Resolving a Dispute Through a Civil Claim','Commencing Proceedings','Responding to a Claim','Statements of Case','Interim Applications','Case Management','Disclosure and Inspection','Evidence','Trials and Appeals','Costs','Enforcement of Money Judgments']],
+['Legal Services',1,['Providers of Legal Services','Regulatory Role of the SRA','Equality Act 2010','Financial Services','Money Laundering','Proceeds of Crime Act 2002','Funding Options','Legal Aid']]];
+const SUBN=SUBJ.map(s=>s[0]);
+function sqRaw(d){const i=diff(SQ0,d);return i>=0&&i<SQP.length?SQP[i]:null}
+function sqText(d){const r=sqRaw(d);if(r==null)return null;if(r==='R')return 'Rest';return r.replace(/#CH/,'Catch-up hour, then ').replace(/#[A-Z0-9]{2}/g,m=>SQX[m]||m).replace(/\^/g,'  →  ').replace(/~/g,'  ·  ')}
+function sqKind(d){const r=sqRaw(d);if(r==null)return null;if(r==='R')return 'rest';const c=r.slice(0,3);return c==='#RV'?'review':c==='#CU'?'catchup':/^#M/.test(c)?'mock':c==='#GM'?'mockrev':/^#Q/.test(c)?'questions':/^#V|^Rev/.test(r)?'revise':/^#E/.test(c)?'exam':r.startsWith('Law update')?'review':r.startsWith('All material')?'review':r.startsWith('Light')?'revise':'learn'}
+function sqIsDay(d){const k=sqKind(d);return !!k&&k!=='rest'}
+function sqDone(d){return !!((P().sqe||{}).done||{})[d]}
+function sqSegs(d){const r=sqRaw(d);if(!r||r==='R'||r[0]==='#'&&!r.startsWith('#CH'))return[];
+ return r.replace('#CH','').split('~')[0].split('^').map(seg=>{const m=seg.match(/^([A-Za-z ]+?):\s*(.*)$/);if(!m||!SUBN.includes(m[1]))return null;const sub=m[1],rest=m[2];const ch=[];if(/Introduction/.test(rest))ch.push(0);(rest.match(/Ch\s+[\d,\s]+/g)||[]).forEach(x=>(x.match(/\d+/g)||[]).forEach(n=>{if(!ch.includes(+n))ch.push(+n)}));return{sub,what:rest,ch}}).filter(Boolean)}
+function sqExtras(d){const r=sqRaw(d);if(!r)return[];return r.split('~').slice(1)}
+function sqTodos(){const out=[];SQP.forEach((r,i)=>r.split('~').forEach(x=>{if(x.startsWith('To do: '))out.push({d:addDays(SQ0,i),t:x.slice(7)})}));return out}
+let SQL=null;function sqLast(){if(SQL)return SQL;SQL={};SQP.forEach((r,i)=>{const d=addDays(SQ0,i);sqSegs(d).forEach(s=>{SQL[s.sub]=SQL[s.sub]||{};s.ch.forEach(c=>{SQL[s.sub][c]=d})})});return SQL}
+function subjProg(sub){const L=sqLast()[sub]||{};const ks=Object.keys(L);const done=ks.filter(c=>sqDone(L[c])).length;const days=ks.map(c=>L[c]).sort();return{done,total:ks.length,from:days[0],to:days[days.length-1]}}
+function sqBehind(){const t=todayS(),out=[];for(let d=SQ0;d<t&&d<=SQEND;d=addDays(d,1))if(sqIsDay(d)&&!sqDone(d))out.push(d);return out}
+function chName(sub,c){const s=SUBJ.find(x=>x[0]===sub);if(!s)return '';if(c===0)return 'Introduction';return s[2][c-1]||''}
+
+/* ---------- daily schedule ---------- */
+const TM=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
+const fT=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mi=m%60;return ((h+11)%12+1)+(mi?':'+pad(mi):'')+(h<12?' am':' pm')};
+const BT={work:['Work','#7FB2FF'],gym:['Gym','#B8FF3C'],study:['Study','#C29BFF'],meal:['Meal','#FFB547'],walk:['Walk','#4FD8C4'],sleep:['Sleep','#5C6A5F'],me:['Routine','#8E9C91'],free:['Free','#3E4A41'],plan:['Plan','#FF8FB1'],task:['Task','#FF8FB1']};
+const WKM=[['08:15','08:30','me','Wake up · toilet · weigh in','weigh'],['08:30','08:50','meal','Breakfast','b'],['08:50','09:30','me','Get ready · go to work'],['09:30','13:30','work','Work','work'],['13:30','13:50','meal','Lunch (packed)','l'],['13:50','14:05','walk','10–15 min walk after lunch']];
+const SCH0={
+ 1:WKM.concat([['14:05','17:30','work','Work','work'],['17:30','17:40','meal','Snack','s'],['17:40','20:00','work','Work','work'],['20:00','20:30','me','Head home'],['20:30','21:00','meal','Dinner','d'],['21:00','21:30','walk','Evening walk · 30 min','walk'],['21:30','23:50','study','SQE study','study'],['23:50','24:05','me','Wind down: tick off today, plan tomorrow','wind'],['24:15','32:15','sleep','Sleep']]),
+ 2:WKM.concat([['14:05','18:45','work','Work','work'],['18:45','18:55','meal','Snack (before the gym)','s'],['18:55','20:00','work','Work','work'],['20:00','20:15','me','Head to the gym'],['20:15','21:35','gym','Gym','gym'],['21:35','21:55','me','Head home'],['21:55','22:20','meal','Dinner','d'],['22:20','24:20','study','SQE study','study'],['24:20','24:30','me','Wind down: tick off today, plan tomorrow','wind'],['24:30','32:15','sleep','Sleep']]),
+ 5:WKM.concat([['14:05','18:45','work','Work','work'],['18:45','18:55','meal','Snack (before the gym)','s'],['18:55','20:00','work','Work','work'],['20:00','20:15','me','Head to the gym'],['20:15','21:45','gym','Gym','gym'],['21:45','22:05','me','Head home'],['22:05','22:30','meal','Dinner','d'],['22:30','24:00','free','Free time · no study tonight'],['24:00','24:15','me','Wind down: tick off today','wind'],['24:15','33:00','sleep','Sleep · lie-in']]),
+ 6:[['09:00','09:15','me','Wake up · weigh in','weigh'],['09:15','09:40','meal','Breakfast','b'],['09:40','10:45','free','Free · chores'],['10:45','10:55','meal','Snack (before the gym)','s'],['10:55','11:15','me','Head to the gym'],['11:15','12:45','gym','Gym','gym'],['12:45','13:15','me','Head home · shower'],['13:15','13:45','meal','Lunch','l'],['13:45','15:00','free','Rest'],['15:00','19:00','study','SQE study · review day','study'],['19:00','20:00','walk','Walk · 30 min','walk'],['20:00','20:30','meal','Dinner','d'],['20:30','24:00','free','Free evening'],['24:00','24:15','me','Wind down: tick off today','wind'],['24:15','33:30','sleep','Sleep']],
+ 0:[['09:30','09:45','me','Wake up · weigh in','weigh'],['09:45','10:10','meal','Breakfast','b'],['10:10','11:00','free','Free'],['11:00','11:10','meal','Snack (before the gym)','s'],['11:10','11:30','me','Head to the gym'],['11:30','13:00','gym','Gym','gym'],['13:00','13:30','me','Head home · shower'],['13:30','14:00','meal','Lunch','l'],['14:00','16:00','free','Rest · family time'],['16:00','17:00','study','Catch-up hour','study'],['17:00','19:30','study','SQE study','study'],['19:30','20:00','meal','Dinner','d'],['20:00','22:00','study','SQE study','study'],['22:00','22:20','plan','Plan the week: check-in, top tasks','week'],['22:20','23:45','free','Free'],['23:45','24:00','me','Wind down','wind'],['24:00','32:15','sleep','Sleep']]};
+SCH0[3]=SCH0[1];SCH0[4]=SCH0[2];
+const GYMD0=[0,2,4,5,6];
+function gymDays(){return P().gymDays||GYMD0}
+function isGymDay(d){const x=S.days[d];if(x&&x.gym!=null)return !!x.gym;if(d<P().startDate)return false;return gymDays().includes(parse(d).getDay())}
+function schedFor(d){const sd=P().schedD||{},sw=P().sched||{},wd=parse(d).getDay();const raw=sd[d]||sw[wd]||SCH0[wd];return raw.map((b,i)=>({s:TM(b[0]),e:TM(b[1]),t:b[2],n:b[3],k:b[4]||null,i})).sort((a,b)=>a.s-b.s)}
+function rawSched(d){const sd=P().schedD||{},sw=P().sched||{},wd=parse(d).getDay();return JSON.parse(JSON.stringify(sd[d]||sw[wd]||SCH0[wd]))}
+function studyWindow(d){const b=schedFor(d).filter(x=>x.t==='study');if(!b.length)return null;return{s:b[0].s,e:b[b.length-1].e,min:b.reduce((a,x)=>a+x.e-x.s,0)}}
+function nowMin(){const n=new Date();return n.getHours()*60+n.getMinutes()}
+function nowBlock(){const t=todayS(),m=nowMin();let L=schedFor(t),cur=L.find(b=>m>=b.s&&m<b.e);
+ if(!cur){const y=schedFor(addDays(t,-1)).find(b=>m+1440>=b.s&&m+1440<b.e);if(y)return{cur:y,next:L.find(b=>b.s>m+0)||null,prev:true}}
+ const next=L.find(b=>b.s>=(cur?cur.e:m)&&b!==cur);return{cur,next}}
+function predictKey(d){const t=todayS();const done=S.W.filter(w=>w.date===d);if(done.length)return done[done.length-1].key;if(d<t)return null;let k=nextKey();let x=t;while(x<d){if(isGymDay(x)&&!S.W.some(w=>w.date===x))k=SPLIT[(SPLIT.indexOf(k)+1)%5];x=addDays(x,1)}return k}
+function blockSub(b,d){const ms=mealsFor(d);const mi={b:0,l:1,s:2,d:3}[b.k];
+ if(mi!=null&&ms[mi])return ms[mi].t+' · '+fmt(ms[mi].tot.k)+' kcal';
+ if(b.k==='gym'){if(!isGymDay(d))return 'Not a gym day';const k=predictKey(d);return k?DAYS[k].n+' + '+CARDIO[phaseOf(d).i].walk+' min incline walk':''}
+ if(b.k==='study'){const tx=sqText(d);if(!tx||tx==='Rest')return 'No study planned';return b.n==='Catch-up hour'?'Anything missed this week, else practice questions':tx}
+ if(b.k==='work'){const n=tasksOn(d).filter(x=>x.l==='work'&&!x.done).length;return n?n+' work task'+(n>1?'s':'')+' to do':'Tap to add today’s work tasks'}
+ if(b.k==='weigh')return 'Before food or water';
+ return ''}
+function blockDone(b,d){const x=S.days[d]||{};const mi={b:0,l:1,s:2,d:3}[b.k];if(mi!=null)return !!(x.meals||{})[MEALS[mi].k];if(b.k==='gym')return S.W.some(w=>w.date===d);if(b.k==='study')return sqDone(d);if(b.k==='weigh')return !!x.weight;if(b.k==='walk'&&b.t==='walk')return (+x.walk||0)>=20;if(b.k==='work'){const L=tasksOn(d).filter(t=>t.l==='work');return L.length>0&&L.every(t=>t.done)}return null}
+
+/* ---------- tasks ---------- */
+const TL={work:['Work','#7FB2FF'],sqe:['SQE','#C29BFF'],me:['Personal','#FF8FB1'],health:['Health','#B8FF3C']};
+function tasks(){return P().tasks||(P().tasks=[])}
+function tasksOn(d){return tasks().filter(t=>t.d===d)}
+function taskSort(a,b){return (a.done?1:0)-(b.done?1:0)||(b.top?1:0)-(a.top?1:0)||(a.tm||'99').localeCompare(b.tm||'99')||(a.c||0)-(b.c||0)}
+
+/* ---------- daily goals & day colour ---------- */
+function goalsFor(d){
+ const p=P(),x=S.days[d]||{},pre=d<p.startDate,G=[];const tot=dayTotals(d);
+ if(!pre){
+  G.push({k:'weigh',n:'Weigh in',s:x.weight?x.weight+' kg':'Morning, before food',must:true,done:!!x.weight,act:'weigh'});
+  const mt=MEALS.filter(m=>(x.meals||{})[m.k]).length;
+  G.push({k:'diet',n:'Stick to the meal plan',s:mt+' of 4 meals ticked · '+fmt(tot.k)+' kcal',must:true,done:mt===4&&tot.k<=p.kcal+100,act:'tab',ak:'food'});
+  if(isGymDay(d)){const k=predictKey(d);G.push({k:'gym',n:'Gym'+(k?': '+DAYS[k].n:''),s:S.W.some(w=>w.date===d)?'Done':'Workout + incline walk',must:true,done:S.W.some(w=>w.date===d),act:'goal-gym'})}
+  else if(S.W.some(w=>w.date===d))G.push({k:'gymx',n:'Bonus workout',s:'Not a gym day: extra credit',must:false,bonus:true,done:true});
+ }
+ if(sqIsDay(d)){const w=studyWindow(d);G.push({k:'study',n:'SQE study',s:(w?fT(w.s)+' · ':'')+shortSq(d),must:true,done:sqDone(d),act:'goal-study'})}
+ if(!pre){
+  G.push({k:'steps',n:fmt(stepsGoal())+' steps',s:x.steps!=null?fmt(x.steps)+' so far':'Add from your tracker at night',must:false,done:(x.steps||0)>=stepsGoal(),act:'num',af:'steps'});
+  G.push({k:'water',n:'Drink '+r1(p.waterMl/1000)+' L of water',s:r1((x.water||0)/1000)+' L so far',must:false,done:(x.water||0)>=p.waterMl,act:'water-add'});
+  G.push({k:'sleep',n:'Sleep '+(p.sleepH-.5)+'+ hours',s:x.sleep!=null?x.sleep+' h last night':'Log last night’s sleep',must:false,done:(x.sleep||0)>=p.sleepH-.5,act:'num',af:'sleep'});
+ }
+ const tl=tasksOn(d);if(tl.length)G.push({k:'tasks',n:'Today’s tasks',s:tl.filter(t=>t.done).length+' of '+tl.length+' done',must:false,done:tl.every(t=>t.done),act:'plan-tasks'});
+ return G;
+}
+function shortSq(d){const sg=sqSegs(d);if(sg.length)return sg.map(s=>s.sub+' '+s.what.replace(/^.*?(Ch|Intro)/,'$1')).join(' + ');const k=sqKind(d);return {review:'Review day',catchup:'Catch-up week',mock:'Mock exam',mockrev:'Go through the mock',questions:'Practice questions',revise:'Revision',exam:'Exam week'}[k]||'Study'}
+function scoreOf(d){const G=goalsFor(d).filter(g=>!g.bonus);const M=G.filter(g=>g.must),E=G.filter(g=>!g.must);const mm=M.filter(g=>!g.done).length,me=E.filter(g=>!g.done).length;
+ const c=!G.length?null:mm>=2?'r':mm===1?'y':me>=2?'y':'g';return{c,G,M,E,mm,me}}
+const COL={g:['Green','#B8FF3C'],y:['Yellow','#FFD23F'],r:['Red','#FF6B5B']};
+function dayCol(d){const sc=(P().score||{})[d];if(sc)return sc;if(d<P().startDate&&!sqIsDay(d))return null;if(d>todayS())return null;if(d<P().startDate)return null;return scoreOf(d).c}
+function lockDays(){const p=P();p.score=p.score||{};const now=new Date();let ch=false;const t=todayS();
+ for(let d=p.startDate;d<t;d=addDays(d,1)){if(p.score[d])continue;const lockAt=parse(addDays(d,1));lockAt.setHours(12);if(now>=lockAt){const c=scoreOf(d).c;if(c){p.score[d]=c;ch=true}}}
+ if(ch)Store.saveP()}
+function greenStreak(){let d=todayS(),n=0;if(dayCol(d)!=='g')d=addDays(d,-1);while(d>=P().startDate&&dayCol(d)==='g'&&n<2000){n++;d=addDays(d,-1)}return n}
+function colCounts(from,to){const c={g:0,y:0,r:0};for(let d=from;d<=to;d=addDays(d,1)){const x=dayCol(d);if(x)c[x]++}return c}
+
+/* ---------- shared bits for the life screens ---------- */
+function colDot(c,sz){sz=sz||12;return '<i style="display:inline-block;width:'+sz+'px;height:'+sz+'px;border-radius:50%;flex:none;background:'+(c?COL[c][1]:'var(--s3)')+'"></i>'}
+function goalRow(g,d){
+ return '<button class="goal tap'+(g.done?' ok':'')+'" data-act="goal" data-k="'+g.k+'" data-d="'+d+'"><span class="chk'+(g.done?'':' off')+'" style="width:26px;height:26px;border-radius:50%">'+(g.done?CHECK:'')+'</span><span class="gt"><b>'+esc(g.n)+'</b><span>'+esc(g.s)+'</span></span>'+(g.bonus?'<span class="tag bonus">Bonus</span>':g.must?'<span class="tag must">Must</span>':'<span class="tag">Extra</span>')+'</button>';
+}
+function weekStrip(d,act){const m=monday(d),t=todayS();return '<div class="wstrip">'+[0,1,2,3,4,5,6].map(i=>{const x=addDays(m,i),c=x<=t?dayCol(x):null;return '<button class="'+(x===d?'on':'')+'" data-act="'+act+'" data-d="'+x+'"><span>'+WD[parse(x).getDay()][0]+'</span><b>'+parse(x).getDate()+'</b>'+colDot(c,7)+'</button>'}).join('')+'</div>'}
+function scoreCard(d){
+ const sc=scoreOf(d),t=todayS(),locked=(P().score||{})[d],c=locked||sc.c,isT=d===t;
+ if(!sc.G.length)return '';
+ const mDone=sc.M.length-sc.mm,eDone=sc.E.length-sc.me;
+ const pre=d<P().startDate;let head;
+ if(pre){head='Practice run'}
+ else if(isT){head=sc.mm===0&&sc.me<=1?'On track for a green day':sc.mm===0?'Green needs '+(sc.me-1)+' more extra'+(sc.me-1>1?'s':''):sc.mm===1?'1 must-do left for green':sc.mm+' must-dos left'}
+ else head=c?COL[c][0]+' day':'Not scored';
+ let out='<div class="card daycard" style="border-color:'+(c?COL[c][1]+'66':'var(--line)')+'"><div class="between" style="align-items:flex-start"><div><p class="lbl" style="margin:0">'+(pre?'Scoring starts '+niceL(P().startDate):isT?'Today so far':locked?'Final score (locked)':'Score')+'</p><p class="d" style="font-size:24px;line-height:1.1">'+head+'</p><p class="xs mut" style="margin-top:3px">Must-dos '+mDone+' of '+sc.M.length+' · extras '+eDone+' of '+sc.E.length+'</p></div><div class="dayring" style="--c:'+(c&&!pre?COL[c][1]:'var(--s3)')+'"><b>'+(c&&!pre?COL[c][0].toUpperCase():'–')+'</b></div></div>';
+ out+='<div class="goals">'+sc.G.map(g=>goalRow(g,d)).join('')+'</div>';
+ out+=weekStrip(d,'today-day');
+ out+='<button class="xs mut" data-act="score-how" style="min-height:30px;width:100%;text-align:center">How the colour works · '+pl(greenStreak(),'green day')+' in a row</button></div>';
+ return out;
+}
+function nowCard(){
+ const n=nowBlock();if(!n.cur&&!n.next)return '';
+ const t=todayS(),b=n.cur,col=b?BT[b.t][1]:'var(--s3)';
+ let out='<button class="card nowc tap" data-act="tab" data-k="plan" style="text-align:left;border-left:4px solid '+col+'"><div class="between"><div style="min-width:0"><p class="lbl" style="margin:0">'+(b?'Now · until '+fT(b.e):'Free right now')+'</p><p class="b" style="font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(b?esc(b.n):'Nothing scheduled')+'</p>'+(b&&blockSub(b,n.prev?addDays(t,-1):t)?'<p class="xs mut" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(blockSub(b,n.prev?addDays(t,-1):t))+'</p>':'')+'</div>'+svg('right','style="width:18px;height:18px;color:var(--dim);flex:none"')+'</div>';
+ if(n.next)out+='<p class="xs" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><span class="mut">Next '+fT(n.next.s)+'</span> · <b>'+esc(n.next.n)+'</b></p>';
+ return out+'</button>';
+}
+function scoreHowSheet(){
+ sheet('<p class="d" style="font-size:26px">Green, yellow or red</p><p class="sm mut" style="margin:6px 0 12px">Every day gets a colour from its checklist. <b style="color:var(--ink)">Must-dos</b> are the non-negotiables: weigh in, the meal plan, the gym on gym days and SQE study on study days. <b style="color:var(--ink)">Extras</b> are steps, water, sleep and your tasks.</p><div class="card guide">'+
+ '<div class="grow"><p class="b" style="color:'+COL.g[1]+'">'+colDot('g')+' Green</p><p class="sm">Every must-do done, and at most one extra missed.</p></div>'+
+ '<div class="grow"><p class="b" style="color:'+COL.y[1]+'">'+colDot('y')+' Yellow</p><p class="sm">One must-do missed, or two or more extras missed.</p></div>'+
+ '<div class="grow"><p class="b" style="color:'+COL.r[1]+'">'+colDot('r')+' Red</p><p class="sm">Two or more must-dos missed.</p></div></div>'+
+ '<div class="tip">A day <b class="lime">locks at 12 noon the next day</b>. So you can tick off late-night study or log steps the next morning, but you can’t rewrite last week.</div><p class="xs dim" style="margin:6px 2px 12px">Scoring starts on your start date ('+niceL(P().startDate)+'). Until then the checklist is a practice run. A workout on a non-gym day shows as a bonus.</p><button class="btn" data-act="close">Got it</button>');
+}
+
+/* ---------- Plan tab: schedule + tasks ---------- */
+function rPlan(){
+ const tab=S.ui.plt||'day';
+ let out='<div class="hdr"><div><p class="mut sm">'+(tab==='day'?'Your day, hour by hour':'Work, SQE and personal to-dos')+'</p><h1>Plan</h1></div>'+(tab==='tasks'?'<button class="pill" data-act="task-new">+ Task</button>':'<button class="pill grey" data-act="sched-why">Why this plan</button>')+'</div>';
+ out+='<div class="seg" style="margin-bottom:12px"><button class="'+(tab==='day'?'on':'')+'" data-act="plt" data-k="day">Schedule</button><button class="'+(tab==='tasks'?'on':'')+'" data-act="plt" data-k="tasks">Tasks'+(()=>{const n=tasks().filter(x=>!x.done&&x.d&&x.d<=todayS()).length;return n?' · '+n:''})()+'</button></div>';
+ return out+(tab==='day'?pSched():pTasks());
+}
+function pSched(){
+ const t=todayS(),d=S.ui.pday||t,L=schedFor(d),isT=d===t,m=nowMin();
+ let out=weekStrip(d,'pday');
+ const gm=isGymDay(d),tmpl=gymDays().includes(parse(d).getDay());
+ out+='<div class="between" style="margin:12px 2px 8px"><p class="b">'+(isT?'Today':niceL(d))+'</p><span class="xs mut">'+(gm?'Gym day':'Rest from the gym')+(sqIsDay(d)?' · study':'')+'</span></div>';
+ if(d>=P().startDate&&gm!==tmpl)out+='<div class="hint">'+svg('info')+'<p>'+(gm?'You moved a gym session to this day. Fit it in after work.':'You moved this day’s gym session. You still need 5 this week.')+'</p></div>';
+ const tl=tasksOn(d).filter(x=>x.tm);
+ const rows=L.map(b=>({b,s:b.s})).concat(tl.map(x=>({task:x,s:TM(x.tm)}))).sort((a,b)=>a.s-b.s||(a.task?1:-1));
+ out+='<div class="tline">'+rows.map(r=>{
+  if(r.task){const x=r.task;return '<button class="trow task tap" data-act="task-open" data-id="'+x.id+'"><span class="tt">'+fT(TM(x.tm))+'</span><span class="tb" style="background:'+TL[x.l][1]+'"></span><span class="tc"><b'+(x.done?' style="text-decoration:line-through;color:var(--mut)"':'')+'>'+esc(x.t)+'</b><span>'+TL[x.l][0]+' task</span></span></button>'}
+  const b=r.b;let dn=blockDone(b,d);let name=b.n;if(b.k==='gym'&&!gm){name='Rest from the gym';dn=null}
+  if(b.k==='study'&&!sqIsDay(d)){name='No study today';dn=null}
+  const now=isT&&m>=b.s&&m<b.e,past=isT&&m>=b.e;const sub=blockSub(b,d);
+  return '<button class="trow tap'+(now?' now':'')+(past&&!dn?' past':'')+(b.t==='sleep'?' slp':'')+'" data-act="blk" data-i="'+b.i+'" data-d="'+d+'"><span class="tt">'+fT(b.s)+'</span><span class="tb" style="background:'+BT[b.t][1]+(b.t==='free'||b.t==='sleep'||b.t==='me'?';opacity:.55':'')+'"></span><span class="tc"><b>'+esc(name)+(now?' <span class="pill" style="padding:1px 7px;font-size:10px;margin-left:4px">NOW</span>':'')+'</b><span>'+fT(b.s)+' – '+fT(b.e)+(sub&&name===b.n?' · '+esc(sub):'')+'</span></span>'+(dn!=null?'<span class="chk'+(dn?'':' off')+'" style="width:22px;height:22px;border-radius:50%">'+(dn?CHECK:'')+'</span>':'')+'</button>'}).join('')+'</div>';
+ out+='<div class="row" style="margin-top:12px"><button class="btn ghost" data-act="blk-add" data-d="'+d+'">'+svg('plus','style="width:16px;height:16px"')+'Add a block</button>'+(((P().schedD||{})[d]||(P().sched||{})[parse(d).getDay()])?'<button class="btn ghost" data-act="sched-reset" data-d="'+d+'">Reset day</button>':'')+'</div>';
+ const wk=weekHours(monday(d));
+ out+='<p class="sec">This week’s plan</p><div class="grid3"><div class="stat"><b>'+r1(wk.study/60)+' h</b><span>SQE study</span></div><div class="stat"><b>'+wk.gym+'</b><span>gym sessions</span></div><div class="stat"><b>'+r1(wk.sleep/60/7)+' h</b><span>in bed a night</span></div></div>';
+ out+='<p class="xs dim" style="margin:10px 2px 0">Tap any block to see what to do, tick it off or change its time.</p>';
+ return out;
+}
+function weekHours(mon){let study=0,gym=0,sleep=0;for(let i=0;i<7;i++){const d=addDays(mon,i),x=S.days[d];schedFor(d).forEach(b=>{if(b.t==='study'&&sqIsDay(d))study+=b.e-b.s;if(b.t==='sleep')sleep+=b.e-b.s});if(x&&x.gym!=null?x.gym:gymDays().includes(parse(d).getDay()))gym++}return{study,gym,sleep}}
+function schedWhySheet(){
+ sheet('<p class="d" style="font-size:26px">How your week works</p><p class="sm mut" style="margin:6px 0 12px">Built around work from 9:30 to 8, five gym sessions, SQE study on your planner’s days (Mon–Thu evenings, Saturday 3–7, Sunday 4–10), four meals and 7.5+ hours of sleep.</p><div class="card guide">'+
+ '<div class="grow"><p class="b lime">Mon & Wed · study nights</p><p class="sm">No gym. Dinner, a 30-minute walk for your steps, then study 9:30–11:50 pm.</p></div>'+
+ '<div class="grow"><p class="b lime">Tue & Thu · gym + study</p><p class="sm">Straight from work to the gym (8:15–9:35), dinner, then study 10:20 pm–12:20 am. Two solid hours.</p></div>'+
+ '<div class="grow"><p class="b lime">Friday · gym, no study</p><p class="sm">Your planner’s study rest day. Longer gym session, free evening.</p></div>'+
+ '<div class="grow"><p class="b lime">Saturday · gym + review day</p><p class="sm">Gym late morning, study 3–7 pm, free evening.</p></div>'+
+ '<div class="grow"><p class="b lime">Sunday · gym + long study</p><p class="sm">Gym before lunch, catch-up hour at 4, study until 10, then 20 minutes to plan the week.</p></div></div>'+
+ '<div class="card"><p class="sm">• About <b>18 hours of SQE study</b> a week, more than your planner needs, so there’s slack for late nights at work.<br>• Wake 8:15 on weekdays, in bed by 12:30. That’s 7.5+ hours of sleep.<br>• Steps come from the lunch walk, the evening walk or the gym’s incline walk.<br>• Workouts follow your rotation (Push, Pull, Legs, Upper, Lower), whichever day you train.<br>• Late at the office? Tap the block and move it, for that day only or for every week.</p></div>'+
+ '<p class="sec">Gym days</p><div style="display:flex;gap:6px;flex-wrap:wrap">'+[1,2,3,4,5,6,0].map(w=>'<button class="chip'+(gymDays().includes(w)?' on':'')+'" data-act="gymday" data-w="'+w+'">'+WD[w]+'</button>').join('')+'</div><p class="xs dim" style="margin:6px 2px 12px">Pick 5. Training on one day instead of another? Tap the Gym goal on Today and move it.</p><button class="btn" data-act="close">Got it</button>');
+}
+function blockSheet(d,i){
+ const L=schedFor(d),b=L.find(x=>x.i===i);if(!b)return;const raw=rawSched(d)[i];
+ const ms=mealsFor(d),mi={b:0,l:1,s:2,d:3}[b.k],x=S.days[d]||{};
+ let body='';
+ if(mi!=null){const m=ms[mi];body='<div class="card"><p class="b">'+esc(m.t)+'</p>'+m.items.filter(y=>y.role!=='s').map(y=>'<div class="item"><span>'+y.n+'</span><b>'+y.g+' g</b></div>').join('')+'</div><div class="row"><button class="btn" data-act="meal" data-m="'+MEALS[mi].k+'" data-d="'+d+'" data-close="1">'+((x.meals||{})[MEALS[mi].k]?'Untick':'Tick: eaten')+'</button><button class="btn ghost" data-act="meal-open" data-m="'+MEALS[mi].k+'">Recipe</button></div>'}
+ else if(b.k==='gym'){if(isGymDay(d)){const k=predictKey(d);body='<div class="card"><p class="b">'+(k?DAYS[k].n+' day':'Workout')+'</p><p class="sm mut">'+(k?DAYS[k].f+' · '+DAYS[k].ex.length+' exercises':'')+'</p><p class="sm mut">+ '+CARDIO[phaseOf(d).i].walk+' min incline walk</p></div>'+(d===todayS()?'<button class="btn" data-act="start" data-k="'+(k||nextKey())+'">'+(S.W.some(w=>w.date===d)?'Train again':'Start workout')+'</button>':'')}else body='<div class="card"><p class="sm mut">Not a gym day. Take an easy walk instead.</p></div>'}
+ else if(b.k==='study'){body=studyCard(d,true)}
+ else if(b.k==='weigh'){body='<button class="btn" data-act="weigh-d" data-d="'+d+'">'+(x.weight?'Weigh-in: '+x.weight+' kg · edit':'Log weight')+'</button>'}
+ else if(b.k==='walk'&&b.t==='walk'){body='<button class="btn" data-act="num" data-f="walk">Log my walk ('+((+x.walk)||0)+' min so far)</button>'}
+ else if(b.k==='work'){const W=tasksOn(d).filter(y=>y.l==='work').sort(taskSort);body='<p class="lbl">Work tasks for '+(d===todayS()?'today':nice(d))+'</p><div class="card" style="padding:4px 14px">'+(W.length?'<div class="lst">'+W.map(taskRow).join('')+'</div>':'<p class="sm mut" style="padding:10px 0">Write down your top 3 for the day. Tick them off as you go.</p>')+'</div><button class="btn ghost" data-act="task-new" data-l="work" data-d="'+d+'">'+svg('plus','style="width:16px;height:16px"')+'Add a work task</button>'}
+ else if(b.k==='wind'){const tm=addDays(d,1);body='<div class="card"><p class="sm">1. Tick anything you did today.<br>2. Enter steps and calories burned from your tracker.<br>3. Add tomorrow’s top 3 tasks.<br>4. Phone away. Bed.</p></div><button class="btn ghost" data-act="task-new" data-d="'+tm+'">'+svg('plus','style="width:16px;height:16px"')+'Add a task for tomorrow</button>'}
+ else if(b.k==='week'){body='<button class="btn" data-act="checkin" data-k="'+reviewWeek()+'">Open weekly check-in</button>'}
+ sheet('<div class="between"><div><p class="lbl" style="margin:0;color:'+BT[b.t][1]+'">'+BT[b.t][0]+' · '+niceL(d)+'</p><p class="d" style="font-size:26px">'+esc(b.n)+'</p><p class="sm mut">'+fT(b.s)+' – '+fT(b.e)+'</p></div><button class="pill grey" data-act="close">Close</button></div><div style="margin-top:12px">'+body+'</div>'+
+ '<p class="sec">Change this block</p><div class="card"><label class="field"><span>Name</span><input id="bk_n" value="'+esc(raw[3])+'"></label><div class="row"><label class="field"><span>Starts</span><input id="bk_s" type="time" value="'+pad(Math.floor(b.s/60)%24)+':'+pad(b.s%60)+'"></label><label class="field"><span>Ends</span><input id="bk_e" type="time" value="'+pad(Math.floor(b.e/60)%24)+':'+pad(b.e%60)+'"></label></div><div class="row"><button class="btn ghost" data-act="blk-save" data-d="'+d+'" data-i="'+i+'" data-sc="day">This day only</button><button class="btn ghost" data-act="blk-save" data-d="'+d+'" data-i="'+i+'" data-sc="wk">Every '+WD[parse(d).getDay()]+'</button></div><button class="btn danger" style="margin-top:10px" data-act="blk-del" data-d="'+d+'" data-i="'+i+'">Remove this block</button></div>');
+ S.ui.blk=[d,i];
+}
+function blkAddSheet(d){
+ sheet('<p class="d" style="font-size:24px;margin-bottom:12px">Add to '+(d===todayS()?'today':niceL(d))+'</p><label class="field"><span>What</span><input id="bk_n" placeholder="e.g. Client call, haircut, family dinner"></label><label class="field"><span>Type</span><select id="bk_t">'+Object.keys(BT).filter(k=>k!=='task').map(k=>'<option value="'+k+'">'+BT[k][0]+'</option>').join('')+'</select></label><div class="row"><label class="field"><span>Starts</span><input id="bk_s" type="time" value="19:00"></label><label class="field"><span>Ends</span><input id="bk_e" type="time" value="20:00"></label></div><div class="row"><button class="btn" data-act="blk-new" data-d="'+d+'" data-sc="day">This day only</button><button class="btn ghost" data-act="blk-new" data-d="'+d+'" data-sc="wk">Every '+WD[parse(d).getDay()]+'</button></div>');
+ setTimeout(()=>{const i=$('#bk_n');i&&i.focus()},260);
+}
+function saveSched(d,arr,scope){const p=P();arr.sort((a,b)=>TM(a[0])-TM(b[0]));if(scope==='wk'){p.sched=p.sched||{};p.sched[parse(d).getDay()]=arr;if(p.schedD)delete p.schedD[d]}else{p.schedD=p.schedD||{};p.schedD[d]=arr}Store.saveP()}
+function readTimes(){const s=$('#bk_s').value,e=$('#bk_e').value;if(!/^\d\d:\d\d$/.test(s)||!/^\d\d:\d\d$/.test(e))return null;let sm=TM(s),em=TM(e);if(sm<300)sm+=1440;if(em<=sm)em+=1440;return[sm,em]}
+const t2s=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+
+function taskRow(x){
+ const late=!x.done&&x.d&&x.d<todayS();
+ return '<div class="task between"><button class="chk'+(x.done?'':' off')+'" style="width:26px;height:26px;border-radius:50%;border-color:'+TL[x.l][1]+'" data-act="task-tick" data-id="'+x.id+'" aria-label="'+(x.done?'Mark not done':'Mark done')+'">'+(x.done?CHECK:'')+'</button><button class="tap" style="flex:1;text-align:left;padding:2px 0" data-act="task-open" data-id="'+x.id+'"><p style="font-weight:500'+(x.done?';text-decoration:line-through;color:var(--mut)':'')+'">'+(x.top?'<span class="lime">★ </span>':'')+esc(x.t)+'</p><p class="xs '+(late?'warn':'mut')+'"><span style="color:'+TL[x.l][1]+'">'+TL[x.l][0]+'</span>'+(x.d?' · '+(late?'was due ':'')+relDay(x.d):'')+(x.tm?' · '+fT(TM(x.tm)):'')+'</p></button></div>';
+}
+function relDay(d){const t=todayS();return d===t?'today':d===addDays(t,1)?'tomorrow':d===addDays(t,-1)?'yesterday':niceL(d)}
+function pTasks(){
+ const t=todayS(),f=S.ui.tf||'all';const all=tasks().filter(x=>f==='all'||x.l===f);
+ let out='<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px">'+[['all','All']].concat(Object.keys(TL).map(k=>[k,TL[k][0]])).map(([k,l])=>'<button class="chip'+(k===f?' on':'')+'" data-act="tf" data-k="'+k+'">'+l+'</button>').join('')+'</div>';
+ const open=all.filter(x=>!x.done),wk=addDays(t,7);
+ const G=[['Overdue',open.filter(x=>x.d&&x.d<t)],['Today',open.filter(x=>x.d===t)],['Tomorrow',open.filter(x=>x.d===addDays(t,1))],['Next 7 days',open.filter(x=>x.d>addDays(t,1)&&x.d<=wk)],['Later',open.filter(x=>x.d>wk)],['No date',open.filter(x=>!x.d)]];
+ let any=false;
+ G.forEach(([l,L])=>{if(!L.length)return;any=true;L.sort((a,b)=>(a.d||'').localeCompare(b.d||'')||taskSort(a,b));out+='<p class="sec"'+(l==='Overdue'?' style="color:var(--warn)"':'')+'>'+l+' · '+L.length+'</p><div class="card" style="padding:4px 14px"><div class="lst">'+L.map(taskRow).join('')+'</div></div>'});
+ if(!any)out+='<div class="empty">'+svg('check2')+'<p class="b">Nothing to do'+(f!=='all'?' in '+TL[f][0]:'')+'</p><p class="xs mut">Tap + Task to add one. Give it a date and it shows on that day’s schedule and checklist.</p></div>';
+ const dn=all.filter(x=>x.done).sort((a,b)=>(b.done||'').localeCompare(a.done||''));
+ if(dn.length)out+='<p class="sec">Done · '+dn.length+'</p><div class="card" style="padding:4px 14px"><div class="lst">'+dn.slice(0,S.ui.tdAll?200:5).map(taskRow).join('')+'</div>'+(dn.length>5&&!S.ui.tdAll?'<button class="xs lime b" data-act="td-all" style="min-height:34px">Show all</button>':'')+'</div>';
+ return out;
+}
+function taskSheet(id,pre){
+ const x=id?tasks().find(y=>y.id===id):Object.assign({t:'',l:'work',d:todayS(),tm:'',top:false,n:''},pre||{});if(!x)return;
+ S.ui.tdraft={l:x.l,d:x.d||'',top:!!x.top};
+ const t=todayS();
+ sheet('<p class="d" style="font-size:24px;margin-bottom:12px">'+(id?'Edit task':'New task')+'</p><label class="field"><span>Task</span><input id="tk_t" value="'+esc(x.t)+'" placeholder="e.g. Send CP checklist comments"></label>'+
+ '<p class="lbl">List</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px" id="tk_l">'+Object.keys(TL).map(k=>'<button class="chip'+(k===x.l?' on':'')+'" data-act="tk-l" data-k="'+k+'">'+TL[k][0]+'</button>').join('')+'</div>'+
+ '<p class="lbl">When</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="tk_dq">'+[['Today',t],['Tomorrow',addDays(t,1)],['No date','']].map(([l,v])=>'<button class="chip'+((x.d||'')===v?' on':'')+'" data-act="tk-d" data-v="'+v+'">'+l+'</button>').join('')+'</div><div class="row"><label class="field"><span>Date</span><input id="tk_d" type="date" value="'+esc(x.d||'')+'"></label><label class="field"><span>Time (optional)</span><input id="tk_tm" type="time" value="'+esc(x.tm||'')+'"></label></div>'+
+ '<button class="chip'+(x.top?' on':'')+'" style="width:100%;justify-content:center;margin-bottom:12px;min-height:44px" data-act="tk-top" id="tk_top">★ Top priority</button>'+
+ '<label class="field"><span>Notes</span><textarea id="tk_n" rows="2">'+esc(x.n||'')+'</textarea></label>'+
+ '<button class="btn" data-act="task-save" data-id="'+(id||'')+'">Save</button>'+(id?'<button class="btn danger" style="margin-top:10px" data-act="task-del" data-id="'+id+'">Delete task</button>':''));
+ if(!id)setTimeout(()=>{const i=$('#tk_t');i&&i.focus()},260);
+}
+
+/* ---------- Study tab ---------- */
+function studyCard(d,inSheet){
+ const k=sqKind(d),tx=sqText(d),done=sqDone(d),w=studyWindow(d);
+ if(!k)return '<div class="card"><p class="sm mut">Nothing on your SQE1 plan for this date.</p></div>';
+ if(k==='rest')return '<div class="card"><p class="b">Rest from study</p><p class="sm mut">Your planner keeps Fridays free. Recharge.</p></div>';
+ const sg=sqSegs(d),ex=sqExtras(d);
+ let out='<div class="card'+(inSheet?'':' hero')+'"><div class="between"><p class="lbl '+(inSheet?'':'lime')+'" style="margin:0">'+({learn:'New chapters',review:'Review day',catchup:'Catch-up week',mock:'Mock exam',mockrev:'Mock review',questions:'Practice questions',revise:'Revision',exam:'Exam week'})[k]+(w?' · '+fT(w.s)+' – '+fT(w.e):'')+'</p>'+(done?'<span class="pill">Done</span>':'')+'</div>';
+ if(sqRaw(d).startsWith('#CH'))out+='<p class="xs mut" style="margin-top:4px">First hour: catch up anything you missed this week.</p>';
+ if(sg.length)out+=sg.map(s=>'<div style="margin-top:10px"><p class="d" style="font-size:22px;line-height:1.1">'+esc(s.sub)+'</p><p class="xs mut">'+esc(s.what)+'</p>'+s.ch.map(c=>'<p class="sm" style="display:flex;gap:8px;margin-top:4px"><span class="lime b" style="width:24px;flex:none">'+(c===0?'Intro':c)+'</span><span>'+esc(chName(s.sub,c))+'</span></p>').join('')+'</div>').join('');
+ else out+='<p class="b" style="font-size:17px;margin-top:8px">'+esc(tx.split('  ·  ')[0])+'</p>';
+ if(ex.length)out+='<div style="margin-top:10px">'+ex.map(e=>'<p class="sm" style="margin-top:3px">• '+esc(e)+'</p>').join('')+'</div>';
+ if(k==='learn')out+='<p class="xs dim" style="margin-top:10px">Read it, make your notes (short + explained), then the end-of-chapter questions.</p>';
+ out+='<button class="btn'+(done?' ghost':'')+'" style="margin-top:12px" data-act="sq-tick" data-d="'+d+'">'+(done?'Mark as not done':svg('check2','style="width:18px;height:18px"')+'Done for '+(d===todayS()?'today':nice(d)))+'</button></div>';
+ return out;
+}
+function rStudy(){
+ const t=todayS(),beh=sqBehind(),p=P();const to1=diff(t,FLK1);
+ const sel=S.ui.sday||t;
+ let out='<div class="hdr"><div><p class="mut sm">SQE1 · FLK1 '+nice(FLK1)+' · FLK2 '+nice(FLK2D)+'</p><h1>Study</h1></div><span class="pill">'+(to1>=0?to1+' days to FLK1':'Exams done')+'</span></div>';
+ out+=weekStrip(sel,'sday').replace(/<i style[^>]*><\/i>/g,'')+'<div style="height:10px"></div>';
+ out+=studyCard(sel);
+ if(p.stimer){out+='<div class="card hero"><div class="between"><div><p class="lbl lime">Study timer running</p><p class="d" style="font-size:34px" id="stimer">'+mmss((Date.now()-p.stimer)/1000)+'</p></div><button class="btn" style="width:auto;padding:0 20px" data-act="st-stop">Stop</button></div></div>'}
+ else out+='<button class="btn ghost" data-act="st-start" style="margin-bottom:11px">'+svg('clock','style="width:18px;height:18px"')+'Start study timer</button>';
+ if(beh.length){out+='<div class="card" style="border-color:rgba(255,181,71,.5)"><div class="between"><div><p class="lbl warn" style="margin:0">Behind</p><p class="b" style="font-size:17px">'+pl(beh.length,'study day')+' not ticked</p></div><button class="pill grey" data-act="sq-behind">Fix</button></div><p class="xs mut" style="margin-top:6px">Done some of these already? Tick them. If not, use Sunday’s catch-up hour'+(sqKind(t)==='catchup'?' and this catch-up week':'')+'.</p></div>'}
+ const wkm=monday(t);let wmin=0;for(let i=0;i<7;i++)wmin+=+((S.days[addDays(wkm,i)]||{}).studyMin||0);
+ const allSub=SUBN.map(s=>subjProg(s)),chD=allSub.reduce((a,x)=>a+x.done,0),chT=allSub.reduce((a,x)=>a+x.total,0);
+ out+='<div class="grid3" style="margin-bottom:11px"><div class="stat"><b>'+chD+'/'+chT+'</b><span>chapters done</span></div><div class="stat"><b>'+r1(wmin/60)+' h</b><span>timed this week</span></div><div class="stat"><b>'+(SQP.length?Math.round(Object.keys((p.sqe||{}).done||{}).length/SQP.filter(r=>r!=='R').length*100):0)+'%</b><span>of the plan</span></div></div>';
+ out+='<p class="sec">Next 7 days</p><div class="card" style="padding:4px 15px"><div class="lst">'+[1,2,3,4,5,6,7].map(i=>{const d=addDays(t,i);if(!sqKind(d))return '';return '<button class="between tap" style="width:100%;text-align:left" data-act="sday" data-d="'+d+'"><div style="min-width:0"><p style="font-weight:500">'+niceL(d)+'</p><p class="xs mut" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(sqKind(d)==='rest'?'Rest':shortSq(d))+'</p></div>'+(sqDone(d)?'<span class="chk" style="width:22px;height:22px;border-radius:50%">'+CHECK+'</span>':svg('right','style="width:16px;height:16px;color:var(--dim);flex:none"'))+'</button>'}).join('')+'</div></div>';
+ [1,2].forEach(f=>{out+='<p class="sec">FLK'+f+' subjects</p><div class="card" style="padding:6px 15px">'+SUBJ.filter(s=>s[1]===f).map(s=>{const g=subjProg(s[0]);const pc=g.total?g.done/g.total*100:0;const cur=g.from<=t&&g.to>=t;return '<button class="tap" style="width:100%;text-align:left;padding:9px 0;border-bottom:1px solid var(--line)" data-act="subj" data-k="'+esc(s[0])+'"><div class="between" style="margin-bottom:5px"><p style="font-weight:'+(cur?700:500)+'">'+esc(s[0])+(cur?' <span class="pill" style="padding:1px 7px;font-size:10px">Now</span>':'')+'</p><span class="xs '+(g.done===g.total?'lime':'mut')+'">'+g.done+'/'+g.total+' · '+nice(g.from)+' – '+nice(g.to)+'</span></div><div class="bar" style="height:6px"><i style="width:'+pc+'%"></i></div></button>'}).join('')+'</div>'});
+ out+='<p class="sec">Key dates</p><div class="card" style="padding:4px 15px"><div class="lst">'+[['Catch-up weeks','27 Dec – 2 Jan · 28 Feb – 6 Mar · 11 – 17 Apr'],['Check July booking opens','Sat 6 Feb'],['Book the exam','by Sat 6 Mar'],['Ask work for leave','Sat 3 Apr'],['Start police character certificate','Sat 10 Apr'],['All material learned','Sat 22 May'],['Mocks & questions','23 May – 14 Jun'],['FLK1 exam week','12 – 16 Jul'],['FLK2 exam week','19 – 23 Jul']].map(([a,b])=>'<div class="between"><span class="sm">'+a+'</span><b class="sm" style="font-weight:500;text-align:right">'+b+'</b></div>').join('')+'</div></div>';
+ out+='<button class="btn ghost" data-act="sq-all">'+svg('cal','style="width:18px;height:18px"')+'See the whole plan</button>';
+ out+='<p class="xs dim" style="text-align:center;margin-top:12px">From your SQE1 Study Planner. When your new books arrive or you fall more than a week behind, ask Claude to redo the dates.</p>';
+ return out;
+}
+function behindSheet(){
+ const L=sqBehind();
+ sheet('<p class="d" style="font-size:24px">Catch up the app</p><p class="sm mut" style="margin:6px 0 12px">Tick the days you have actually done. Leave the rest: they are your catch-up list.</p>'+(L.length?'<button class="btn ghost" data-act="sq-allbehind" style="margin-bottom:10px">I’ve done all '+L.length+'</button><div class="card" style="padding:4px 15px"><div class="lst">'+L.map(d=>'<button class="between tap" style="width:100%;text-align:left" data-act="sq-tick" data-d="'+d+'" data-keep="1"><div style="min-width:0"><p style="font-weight:500">'+niceL(d)+'</p><p class="xs mut">'+esc(shortSq(d))+'</p></div><span class="chk off" style="width:24px;height:24px;border-radius:50%"></span></button>').join('')+'</div></div>':'<div class="card"><p class="b lime">All caught up.</p></div>')+'<button class="btn" data-act="close">Done</button>');
+}
+function planAllSheet(){
+ const t=todayS();let out='<p class="d" style="font-size:24px;margin-bottom:10px">The whole plan</p>';let mo='';
+ for(let i=0;i<SQP.length;i++){const d=addDays(SQ0,i);const m=d.slice(0,7);if(m!==mo){if(mo)out+='</div></div>';mo=m;out+='<p class="sec">'+MON[+m.slice(5)-1]+' '+m.slice(0,4)+'</p><div class="card" style="padding:4px 14px"><div class="lst">'}
+  const k=sqKind(d);out+='<button class="between tap" style="width:100%;text-align:left;'+(d===t?'background:var(--limebg);':'')+(k==='rest'?'opacity:.5':'')+'" data-act="sday-go" data-d="'+d+'"><div style="min-width:0"><p class="xs '+(d===t?'lime b':'mut')+'">'+niceL(d)+'</p><p class="sm">'+esc(k==='rest'?'Rest':sqText(d).replace('Catch-up hour, then ',''))+'</p></div>'+(k!=='rest'?'<span class="chk'+(sqDone(d)?'':' off')+'" style="width:20px;height:20px;border-radius:50%">'+(sqDone(d)?CHECK:'')+'</span>':'')+'</button>'}
+ out+='</div></div>';sheet(out);
+ setTimeout(()=>{const el=document.querySelector('#sheet [data-d="'+t+'"]');if(el)el.scrollIntoView({block:'center'})},280);
+}
+function subjSheet(sub){
+ const L=sqLast()[sub]||{},s=SUBJ.find(x=>x[0]===sub);
+ sheet('<p class="lbl">FLK'+s[1]+'</p><p class="d" style="font-size:26px;margin-bottom:10px">'+esc(sub)+'</p><div class="card" style="padding:4px 15px"><div class="lst">'+Object.keys(L).map(Number).sort((a,b)=>a-b).map(c=>'<div class="between"><div style="display:flex;gap:9px;min-width:0"><span class="lime b" style="width:26px;flex:none">'+(c===0?'Int':c)+'</span><span class="sm">'+esc(chName(sub,c))+'</span></div><span class="xs '+(sqDone(L[c])?'lime':'mut')+'" style="white-space:nowrap">'+(sqDone(L[c])?'Done':nice(L[c]))+'</span></div>').join('')+'</div></div><p class="xs dim" style="margin:4px 2px 12px">A chapter counts as done when you tick the day it finishes.</p><button class="btn" data-act="close">Close</button>');
+}
+
+/* ---------- Progress: days ---------- */
+function pDays(){
+ const p=P(),t=todayS(),from=p.startDate;
+ if(t<from)return '<div class="empty">'+svg('cal')+'<p class="b">Your calendar starts '+niceL(from)+'</p><p class="xs mut">Every day gets a green, yellow or red square from your checklist.</p></div>';
+ const all=colCounts(from,t),n=all.g+all.y+all.r;
+ let best=0,cur=0;for(let d=from;d<=t;d=addDays(d,1)){if(dayCol(d)==='g'){cur++;best=Math.max(best,cur)}else if(d<t)cur=0}
+ let out='<div class="grid4" style="margin-bottom:11px"><div class="stat"><b style="color:'+COL.g[1]+'">'+all.g+'</b><span>green</span></div><div class="stat"><b style="color:'+COL.y[1]+'">'+all.y+'</b><span>yellow</span></div><div class="stat"><b style="color:'+COL.r[1]+'">'+all.r+'</b><span>red</span></div><div class="stat"><b>'+(n?Math.round(all.g/n*100):0)+'%</b><span>green</span></div></div>';
+ out+='<div class="row" style="margin-bottom:11px"><div class="stat"><b class="lime">'+greenStreak()+'</b><span>green days in a row</span></div><div class="stat"><b>'+best+'</b><span>best streak</span></div></div>';
+ let m=new Date(parse(t).getFullYear(),parse(t).getMonth(),1);const first=parse(from);const stop=new Date(first.getFullYear(),first.getMonth(),1);
+ while(m>=stop){const ym=ds(m).slice(0,7);out+='<div class="card"><p class="b" style="margin-bottom:8px">'+MON[m.getMonth()]+' '+m.getFullYear()+'</p><div class="cal">'+['M','T','W','T','F','S','S'].map(x=>'<span class="xs dim">'+x+'</span>').join('');
+  const off=(m.getDay()+6)%7;for(let i=0;i<off;i++)out+='<span></span>';
+  const dim=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();for(let i=1;i<=dim;i++){const d=ym+'-'+pad(i);const c=d>=from&&d<=t?dayCol(d):null;out+='<button class="cd'+(d===t?' t':'')+'" data-act="cal-day" data-d="'+d+'" style="'+(c?'background:'+COL[c][1]+';color:#0A0E0B':'')+'"'+(d>t||d<from?' disabled':'')+'>'+i+'</button>'}
+  out+='</div></div>';m=new Date(m.getFullYear(),m.getMonth()-1,1)}
+ return out;
+}
+function daySheet(d){const sc=scoreOf(d),c=dayCol(d);
+ sheet('<p class="lbl" style="color:'+(c?COL[c][1]:'var(--mut)')+'">'+(c?COL[c][0]+' day':'Not scored')+((P().score||{})[d]?' · locked':'')+'</p><p class="d" style="font-size:26px;margin-bottom:10px">'+niceL(d)+'</p><div class="goals">'+sc.G.map(g=>'<div class="goal'+(g.done?' ok':'')+'"><span class="chk'+(g.done?'':' off')+'" style="width:24px;height:24px;border-radius:50%">'+(g.done?CHECK:'')+'</span><span class="gt"><b>'+esc(g.n)+'</b><span>'+esc(g.s)+'</span></span><span class="tag'+(g.must?' must':'')+'">'+(g.must?'Must':'Extra')+'</span></div>').join('')+'</div>'+((P().score||{})[d]?'<p class="xs dim" style="margin:8px 2px 12px">The checklist shows what’s logged now. The colour was locked at noon the next day.</p>':'')+'<button class="btn" data-act="close">Close</button>')}
+
 /* ---------- Today ---------- */
 function rToday(){
  const p=P(),t=todayS(),d=D(),isT=d===t,ph=phaseOf(d),dd=day(d),tot=dayTotals(d);
@@ -702,9 +1053,10 @@ function rToday(){
  const doneD=S.W.filter(w=>w.date===d);const C=CARDIO[ph.i];
  const pl=mealsFor(d);const nm=pl.find(m=>!(dd.meals||{})[m.k]);
  const sg=stepsGoal();
- let out='<div class="hdr"><div><p class="mut sm">'+(ph.pre?'Day 1 is '+niceL(p.startDate):'Day '+n+' of '+total)+' · '+(left>=0?left+' days left':'goal date passed')+'</p><h1>'+(isT?greet+', '+esc(p.name):'Looking back')+'</h1></div><div style="display:flex;gap:8px"><button class="iconbtn" data-act="guide" aria-label="How to use the app">'+svg('help')+'</button><button class="iconbtn" data-act="coach" aria-label="Open coach" style="color:var(--lime)">'+svg('chat')+'</button></div></div>';
+ let out='<div class="hdr"><div><p class="mut sm">'+(ph.pre?'Day 1 is '+niceL(p.startDate):'Day '+n+' of '+total)+' · '+(left>=0?left+' days left':'goal date passed')+'</p><h1>'+(isT?greet+', '+esc(p.name):'Looking back')+'</h1></div><div style="display:flex;gap:7px"><button class="iconbtn" data-act="tab" data-k="progress" aria-label="Progress">'+svg('progress')+'</button><button class="iconbtn" data-act="tab" data-k="journey" aria-label="Journey">'+svg('trophy')+'</button><button class="iconbtn" data-act="coach" aria-label="Open coach" style="color:var(--lime)">'+svg('chat')+'</button></div></div>';
  out+=dateBar();
- if(isT&&ph.pre)out+='<div class="card hero"><p class="b lime">Day 1 is '+niceL(p.startDate)+'</p><p class="sm mut" style="margin-top:4px">'+(-ph.n)+' day'+(-ph.n===1?'':'s')+' to go. Look around, read the guide (? at the top) and do your first weigh-in on the morning of day 1.</p></div>';
+ if(isT&&ph.pre)out+='<div class="card hero"><p class="b lime">Day 1 is '+niceL(p.startDate)+'</p><p class="sm mut" style="margin-top:4px">'+(-ph.n)+' day'+(-ph.n===1?'':'s')+' to go. SQE study is already running. Your daily checklist and day colours start on day 1, with your first weigh-in that morning.</p></div>';
+ out+=scoreCard(d);if(isT)out+=nowCard();
  if(isT){const wd=parse(t).getDay(),rw=reviewWeek();if((wd===0||wd===1||wd===2)&&!ph.pre&&diff(p.startDate,addDays(rw,6))>=0&&!(p.seen&&p.seen['wk'+rw]))out+='<button class="card hero tap" data-act="checkin" data-k="'+rw+'"><div class="between"><div><p class="lbl lime">Sunday check-in</p><p class="b" style="font-size:17px">Your weekly review is ready</p><p class="xs mut">Week of '+nice(rw)+' · 1 thing to change next week</p></div>'+svg('right','style="width:20px;height:20px"')+'</div></button>';
   const dt=parse(t);if(dt.getDate()<=3){const pm=ds(new Date(dt.getFullYear(),dt.getMonth()-1,1)).slice(0,7);if(monthsList().includes(pm)&&!(p.seen&&p.seen['mo'+pm]))out+='<button class="card hero tap" data-act="report" data-k="'+pm+'"><div class="between"><div><p class="lbl lime">Monthly report card</p><p class="b" style="font-size:17px">'+MON[+pm.slice(5)-1]+' is graded</p><p class="xs mut">Tap to see your grade</p></div>'+svg('right','style="width:20px;height:20px"')+'</div></button>'}
   const pt=plateau();if(pt&&!(p.seen&&p.seen.plat>=t))out+='<div class="card" style="border-color:rgba(255,181,71,.5)"><p class="lbl warn">Plateau alert</p><p class="b">Your weight has been flat for 2 weeks ('+(pt.change>0?'+':'')+r1(pt.change)+' kg)</p><p class="sm mut" style="margin:6px 0 10px">Normal, and fixable. Pick one: weigh every portion for a week, add 2,000 steps a day, or drop 100 kcal (Journey › settings).</p><div class="row"><button class="btn ghost" data-act="coach-ask" data-q="My weight has been flat for 2 weeks. Looking at my logs, what is the most likely cause and what one change should I make?">Ask coach</button><button class="btn ghost" data-act="plat-hide">Got it</button></div></div>';
@@ -713,7 +1065,7 @@ function rToday(){
  if(isT){
   if(p.active){out+='<div class="card hero"><p class="lbl lime">Workout in progress</p><p class="d" style="font-size:40px;line-height:1">'+DAYS[p.active.key].n.toUpperCase()+'</p><p class="sm mut" style="margin:6px 0 12px">Started '+new Date(p.active.start).toTimeString().slice(0,5)+'</p><button class="btn" data-act="tab" data-k="train">Back to workout</button></div>'}
   else if(doneD.length){const w=doneD[doneD.length-1];out+='<div class="card hero"><div class="between"><div><p class="lbl lime">Done today</p><p class="d" style="font-size:36px;line-height:1">'+DAYS[w.key].n.toUpperCase()+'</p></div><div class="chk" style="width:42px;height:42px;border-radius:50%">'+CHECK+'</div></div><p class="sm mut" style="margin-top:8px">Next time: '+Dy.n+'. This week: '+weekCount(t)+' of 5.</p></div>'}
-  else if(weekCount(t)>=5){out+='<div class="card hero"><p class="lbl lime">Rest day · 5 of 5 done this week</p><p class="d" style="font-size:30px;line-height:1.05">EASY WALK</p><p class="sm mut" style="margin:8px 0 12px">30–45 minutes at an easy pace. Recovery is when you get stronger.</p><div class="row"><button class="btn" data-act="num" data-f="walk">Log my walk</button><button class="btn ghost" data-act="start" data-k="'+nk+'">Train anyway</button></div></div>'}
+  else if(weekCount(t)>=5||(!ph.pre&&!isGymDay(t))){out+='<div class="card hero"><p class="lbl lime">Rest from the gym'+(weekCount(t)>=5?' · 5 of 5 done this week':'')+'</p><p class="d" style="font-size:30px;line-height:1.05">EASY WALK</p><p class="sm mut" style="margin:8px 0 12px">30–45 minutes at an easy pace. Recovery is when you get stronger.</p><div class="row"><button class="btn" data-act="num" data-f="walk">Log my walk</button><button class="btn ghost" data-act="start" data-k="'+nk+'">Train anyway</button></div></div>'}
   else{const hi=C.hiit&&C.hiit.on.includes(nk);out+='<div class="card hero"><p class="lbl lime">Next up · workout '+(S.W.length+1)+'</p><div class="between"><p class="d" style="font-size:44px;line-height:1">'+Dy.n.toUpperCase()+'</p><p class="sm mut" style="text-align:right">'+Dy.ex.length+' exercises<br>+ '+C.walk+' min incline walk'+(hi?'<br>+ intervals':'')+'</p></div><p class="sm mut" style="margin:8px 0 13px">'+Dy.f+' · this week '+weekCount(t)+' of 5</p><button class="btn" data-act="start" data-k="'+nk+'">'+svg('play','style="width:16px;height:16px"')+'Start workout</button></div>'}
  }else{
   out+='<div class="card"><p class="lbl">Workouts that day</p>'+(doneD.length?doneD.map(w=>'<p class="b">'+DAYS[w.key].n+' · '+Math.round((w.end-w.start)/60000)+' min</p>').join(''):'<p class="sm mut" style="margin-bottom:10px">None logged.</p><button class="btn ghost" data-act="start" data-k="'+nk+'">Log a '+Dy.n+' workout for '+nice(d)+'</button>')+'</div>';
@@ -742,7 +1094,7 @@ function rTrain(){
  const t=todayS(),ph=phaseOf(t),nk=S.ui.pick||nextKey(),Dy=DAYS[nk],C=CARDIO[ph.i];
  const m=monday(t);const hi=C.hiit&&C.hiit.on.includes(nk);
  let out='<div class="hdr"><div><p class="mut sm">Phase '+(ph.i+1)+' · '+PH[ph.i].n+(ph.deload?' · lighter week':'')+'</p><h1>Train</h1></div><span class="pill">'+weekCount(t)+' of 5 this week</span></div>';
- out+='<div class="card" style="padding:12px 14px"><div class="between">'+[0,1,2,3,4,5,6].map(i=>{const d=addDays(m,i);const w=S.W.filter(x=>x.date===d);return '<div style="text-align:center;flex:1"><p class="xs '+(d===t?'lime b':'mut')+'">'+WD[(i+1)%7][0]+'</p><div style="width:30px;height:30px;margin:5px auto 0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;'+(w.length?'background:var(--lime);color:#0A0E0B':'background:var(--s3);color:var(--dim)')+'">'+(w.length?DAYS[w[0].key].n.slice(0,2):'')+'</div></div>'}).join('')+'</div><p class="xs dim" style="margin-top:8px;text-align:center">5 workouts a week, any days you like. Rest days: an easy 30–45 min walk.</p></div>';
+ out+='<div class="card" style="padding:12px 14px"><div class="between">'+[0,1,2,3,4,5,6].map(i=>{const d=addDays(m,i);const w=S.W.filter(x=>x.date===d);return '<div style="text-align:center;flex:1"><p class="xs '+(d===t?'lime b':'mut')+'">'+WD[(i+1)%7][0]+'</p><div style="width:30px;height:30px;margin:5px auto 0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;'+(w.length?'background:var(--lime);color:#0A0E0B':'background:var(--s3);color:var(--dim)')+'">'+(w.length?DAYS[w[0].key].n.slice(0,2):'')+'</div></div>'}).join('')+'</div><p class="xs dim" style="margin-top:8px;text-align:center">Gym days: '+[1,2,3,4,5,6,0].filter(w=>gymDays().includes(w)).map(w=>WD[w]).join(', ')+' (change in Plan). Rest days: an easy 30-minute walk.</p></div>';
  out+='<div class="seg" style="margin-bottom:11px">'+SPLIT.map(k=>'<button class="'+(k===nk?'on':'')+'" data-act="pick" data-k="'+k+'">'+DAYS[k].n+'</button>').join('')+'</div>';
  out+='<div class="card hero"><div class="between"><div><p class="lbl lime">'+(nk===nextKey()?'Next in your rotation':'Different workout today')+'</p><p class="d" style="font-size:40px;line-height:1">'+Dy.n.toUpperCase()+'</p></div><p class="sm mut" style="text-align:right">'+Dy.f+'</p></div>';
  out+='<div class="tip"><b class="lime">How hard:</b> '+EFFORT[ph.i]+(ph.deload?' <b class="lime">Lighter week:</b> one set fewer and about 10% less weight.':'')+'</div>';
@@ -873,10 +1225,10 @@ async function aiFood(){
 
 /* ---------- Progress ---------- */
 function rProgress(){
- const tab=S.ui.ptab||'weight';
- let out='<div class="hdr"><div><p class="mut sm">'+({weight:'Weigh in every morning',activity:'Last 2 weeks and 8 weeks',strength:'Every lift you’ve logged',photos:'Every 2 weeks, Sunday morning'})[tab]+'</p><h1>Progress</h1></div><button class="pill" data-act="weigh-today">+ Weigh in</button></div>';
- out+='<div class="seg" style="margin-bottom:12px">'+[['weight','Weight'],['activity','Activity'],['strength','Strength'],['photos','Photos']].map(([k,l])=>'<button class="'+(k===tab?'on':'')+'" data-act="ptab" data-k="'+k+'">'+l+'</button>').join('')+'</div>';
- return out+({weight:pWeight,activity:pActivity,strength:pStrength,photos:pPhotos})[tab]();
+ const tab=S.ui.ptab||'days';
+ let out='<button class="xs lime b" data-act="tab" data-k="today" style="min-height:30px;margin-left:2px">‹ Today</button><div class="hdr" style="margin-top:0"><div><p class="mut sm">'+({days:'Green, yellow and red days',weight:'Weigh in every morning',activity:'Last 2 weeks and 8 weeks',strength:'Every lift you’ve logged',photos:'Every 2 weeks, Sunday morning'})[tab]+'</p><h1>Progress</h1></div><button class="pill" data-act="weigh-today">+ Weigh in</button></div>';
+ out+='<div class="seg" style="margin-bottom:12px">'+[['days','Days'],['weight','Weight'],['activity','Activity'],['strength','Lifts'],['photos','Photos']].map(([k,l])=>'<button class="'+(k===tab?'on':'')+'" data-act="ptab" data-k="'+k+'">'+l+'</button>').join('')+'</div>';
+ return out+({days:pDays,weight:pWeight,activity:pActivity,strength:pStrength,photos:pPhotos})[tab]();
 }
 function pWeight(){
  const p=P(),ws=weights(),cw=curW(),t=todayS(),lost=p.startWeight-cw,vs=cw-targetW(t);
@@ -999,14 +1351,15 @@ function badges(){
  if(p.startWeight>90)L.push(['Under 90 kg','down',hw&&cw<90]);
  L.push(['Goal: '+p.goalWeight+' kg','star',hw&&cw<=p.goalWeight],['First new best lift','star',prc>=1],['10 new best lifts','star',prc>=10],['7 days on calories','flame',cs>=7],['30 days on calories','flame',cs>=30],['7 days water goal','drop',wsx>=7]);
  for(let i=0;i<6;i++)L.push(['Phase '+(i+1)+' done','flag',t>phaseEnd(i)]);
+ {const cc=colCounts(p.startDate,t);let best=0,cur=0;for(let d=p.startDate;d<=t;d=addDays(d,1)){if(dayCol(d)==='g'){cur++;best=Math.max(best,cur)}else if(d<t)cur=0}const sp=SUBN.map(subjProg);L.push(['First green day','flame',cc.g>=1],['7 green days in a row','flame',best>=7],['30 green days in a row','flame',best>=30],['100 green days','flame',cc.g>=100],['First SQE subject done','book',sp.some(x=>x.total&&x.done===x.total)],['All FLK1 subjects','book',SUBJ.filter(x=>x[1]===1).every(x=>{const g=subjProg(x[0]);return g.done===g.total})],['All FLK2 subjects','book',SUBJ.filter(x=>x[1]===2).every(x=>{const g=subjProg(x[0]);return g.done===g.total})],['20 study days ticked','book',Object.keys((p.sqe||{}).done||{}).length>=20])}
  return L;
 }
 function rJourney(){
  const p=P(),t=todayS(),ph=phaseOf(t),left=diff(t,p.goalDate),total=diff(p.startDate,p.goalDate)+1,n=Math.max(0,diff(p.startDate,t)+1);
  const cw=curW(),pct=clamp((p.startWeight-cw)/(p.startWeight-p.goalWeight)*100,0,100);
- let out='<div class="hdr"><div><p class="mut sm">'+(ph.pre?'Starts '+niceL(p.startDate):'Day '+n+' of '+total)+'</p><h1>Journey</h1></div><div style="display:flex;gap:8px"><button class="iconbtn" data-act="guide" aria-label="How to use">'+svg('help')+'</button><button class="iconbtn" data-act="coach" aria-label="Coach" style="color:var(--lime)">'+svg('chat')+'</button><button class="iconbtn" data-act="settings" aria-label="Settings">'+svg('gear')+'</button></div></div>';
+ let out='<button class="xs lime b" data-act="tab" data-k="today" style="min-height:30px;margin-left:2px">‹ Today</button><div class="hdr" style="margin-top:0"><div><p class="mut sm">'+(ph.pre?'Starts '+niceL(p.startDate):'Day '+n+' of '+total)+'</p><h1>Journey</h1></div><div style="display:flex;gap:8px"><button class="iconbtn" data-act="guide" aria-label="How to use">'+svg('help')+'</button><button class="iconbtn" data-act="coach" aria-label="Coach" style="color:var(--lime)">'+svg('chat')+'</button><button class="iconbtn" data-act="settings" aria-label="Settings">'+svg('gear')+'</button></div></div>';
  out+='<div class="card hero"><div style="display:flex;align-items:center;gap:16px"><div><p class="d" style="font-size:54px;line-height:.95">'+Math.max(0,left)+'</p><p class="sm mut">days to go</p></div><div style="flex:1"><p class="sm">Target: <b class="lime">'+p.goalWeight+' kg</b> on<br>'+niceL(p.goalDate)+' '+parse(p.goalDate).getFullYear()+'</p><div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div><p class="xs mut" style="margin-top:5px">'+Math.round(pct)+'% of the weight lost</p></div></div>';
- out+='<div style="display:flex;gap:8px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><div style="flex:1"><p class="d lime" style="font-size:20px">'+pl(streak(onCal),'day')+'</p><p class="xs mut">on calories</p></div><div style="flex:1"><p class="d lime" style="font-size:20px">'+pl(weekStreak(),'week')+'</p><p class="xs mut">with 5 workouts</p></div><div style="flex:1"><p class="d lime" style="font-size:20px">'+pl(streak(onWater),'day')+'</p><p class="xs mut">water goal</p></div></div></div>';
+ out+='<div style="display:flex;gap:8px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><div style="flex:1"><p class="d lime" style="font-size:20px">'+pl(streak(onCal),'day')+'</p><p class="xs mut">on calories</p></div><div style="flex:1"><p class="d lime" style="font-size:20px">'+pl(weekStreak(),'week')+'</p><p class="xs mut">with 5 workouts</p></div><div style="flex:1"><p class="d lime" style="font-size:20px">'+pl(greenStreak(),'day')+'</p><p class="xs mut">green in a row</p></div></div></div>';
  if(STANDALONE&&diff(P().lastBackup||'2000-01-01',t)>=7&&S.W.length+Object.keys(S.days).length>3)out+='<button class="card between tap" style="width:100%;text-align:left;border-color:rgba(255,181,71,.5)" data-act="backup-file"><div><p class="lbl warn" style="margin:0">Backup due</p><p class="b">Save a backup of your data</p><p class="xs mut">'+(P().lastBackup?'Last backup '+nice(P().lastBackup):'No backup yet')+' · one tap, save it to Files</p></div>'+svg('right','style="width:18px;height:18px"')+'</button>';
  out+='<div class="row"><button class="card tap" style="text-align:left" data-act="checkin" data-k="'+reviewWeek()+'"><span style="color:var(--lime)">'+svg('cal','style="width:22px;height:22px"')+'</span><p class="b" style="margin-top:6px">Weekly check-in</p><p class="xs mut">Every Sunday</p></button><button class="card tap" style="text-align:left" data-act="reports"><span style="color:var(--lime)">'+svg('star','style="width:22px;height:22px"')+'</span><p class="b" style="margin-top:6px">Report cards</p><p class="xs mut">Every month</p></button></div>';
  out+='<p class="sec">Six phases · tap for details</p><div class="card" style="padding:4px 15px"><div class="lst">'+PH.map((x,i)=>{const cur=!ph.pre&&i===ph.i,done=t>phaseEnd(i);return '<button class="between tap" style="width:100%;text-align:left" data-act="phase" data-i="'+i+'"><div style="display:flex;gap:10px;align-items:center"><span class="chk'+(cur||done?'':' off')+'" style="width:22px;height:22px;border-radius:50%">'+(done?CHECK:'')+'</span><div><p style="font-weight:'+(cur?700:500)+'">'+x.n+(cur?' <span class="pill" style="padding:2px 7px;font-size:10.5px;margin-left:3px">Now · wk '+ph.week+'</span>':'')+'</p><p class="xs mut">'+nice(phaseStart(i))+' – '+nice(phaseEnd(i))+'</p></div></div><span class="sm '+(cur?'lime':'mut')+'" style="white-space:nowrap">→ '+Math.round(phaseTargetW(i))+' kg</span></button>'}).join('')+'</div></div>';
@@ -1023,17 +1376,19 @@ function phaseSheet(i){
 }
 function guideSheet(first){
  const row=(when,what)=>'<div class="grow"><p class="b lime">'+when+'</p><p class="sm">'+what+'</p></div>';
- sheet((first?'<div style="text-align:center;margin:4px 0 10px">'+LOGO.replace('<svg','<svg style="width:60px;height:60px"')+'</div>':'')+'<p class="d" style="font-size:26px;'+(first?'text-align:center':'')+'">'+(first?'Welcome, '+esc(P().name):'How to use the app')+'</p><p class="sm mut" style="margin:4px 0 12px;'+(first?'text-align:center':'')+'">Your daily routine, and how often to log each thing.</p>'+
+ sheet((first?'<div style="text-align:center;margin:4px 0 10px">'+LOGO.replace('<svg','<svg style="width:60px;height:60px"')+'</div>':'')+'<p class="d" style="font-size:26px;'+(first?'text-align:center':'')+'">'+(first?'Welcome, '+esc(P().name):'How to use the app')+'</p><p class="sm mut" style="margin:4px 0 12px;'+(first?'text-align:center':'')+'">Fitness, SQE study, work and your day, in one place.</p>'+
  '<div class="card guide">'+
+ row('Today','Your checklist for the day. Must-dos (weigh in, meal plan, gym on gym days, SQE study on study days) and extras (steps, water, sleep, tasks). It turns <b style="color:#B8FF3C">green</b>, <b style="color:#FFD23F">yellow</b> or <b style="color:#FF6B5B">red</b>.')+
+ row('Plan','Your schedule hour by hour, and your task manager for work, SQE and personal to-dos. Tap a block to tick it off or move it.')+
+ row('Train · Food','Log every set; tick each meal as you eat it.')+
+ row('Study','Tonight’s chapters from your SQE1 planner. Tick the day when it’s done. Subject progress, catch-up list and key dates.')+'</div>'+
+ '<p class="sec">How often</p><div class="card guide">'+
  row('Every morning','Weigh in after the toilet, before food or water. Log last night’s sleep.')+
- row('Through the day','Tick each meal when you eat it; tap a meal for the recipe to give your cook. Lunch is packed from home. Tap + for every 250 ml glass of water (14 glasses = 3.5 L).')+
- row('Gym days (5 a week)','Start the workout, enter kg and reps for every set and tick it; the rest timer starts on its own. Finish with the cardio.')+
- row('Rest days (2 a week)','An easy 30–45 minute walk. Log it under Cardio & walks.')+
- row('Every night','Steps and calories burned from your Fitbit or Whoop. Check the day’s food is all ticked.')+
- row('Every Sunday','Open the weekly check-in on Today.'+(STANDALONE?' Save a backup file (Journey).':''))+
- row('Every 2nd Sunday','Progress photos: front and side, same spot and light, before breakfast.')+
- row('Every month','Your report card appears on the 1st.')+'</div>'+
- '<p class="sec">Good to know</p><div class="card"><p class="sm">• Daily weight jumps around by 0.5–1.5 kg. Trust the 7-day average, not one morning.<br>• Food weights are cooked weights. Weigh rice, bread and pasta; measure oil with a teaspoon.<br>• Missed a day? Just carry on. Never “make up” by eating less the next day.<br>• Use the ‹ › arrows on Today or Food to fill in a day you forgot.<br>• Stop any exercise that causes sharp pain and get it checked.</p></div>'+
+ row('Through the day','Tick meals as you eat. Tap + for each 250 ml glass of water. Tick work tasks as you finish them.')+
+ row('Every night','Tick tonight’s study. Steps and calories burned from your tracker. Add tomorrow’s top 3 tasks.')+
+ row('Every Sunday','Weekly check-in and plan the week (10 pm block).'+(STANDALONE?' Save a backup file (Journey).':''))+
+ row('Every 2nd Sunday','Progress photos: front and side, same spot and light.')+'</div>'+
+ '<p class="sec">Good to know</p><div class="card"><p class="sm">• A day locks at noon the next day. Log late, but don’t rewrite history.<br>• Daily weight jumps around. Trust the 7-day average.<br>• Missed something? Use Sunday’s catch-up hour, and never “make up” by eating less.<br>• Progress and Journey are the two buttons at the top of Today.<br>• Stop any exercise that causes sharp pain and get it checked.</p></div>'+
  '<button class="btn" data-act="guide-done">'+(first?'Let’s go':'Got it')+'</button>');
 }
 function cardioWhySheet(){
@@ -1092,18 +1447,22 @@ async function doRestore(){
 }
 
 /* ---------- coach ---------- */
-const COACH_RULES='You are the in-app coach inside "Project Ansu Returns", the personal fitness app of Zain (nickname Ansu), 23, 5′8″, based in Karachi. You are a TOUGH-LOVE coach, which he asked for: direct, demanding and no sugar-coating. Call out excuses, missed workouts and off-plan eating plainly, hold him to his targets, and push him to do better, but stay respectful: never insult him, never shame his body or weight, and give credit when it is earned.\n\nHis plan: start 3 Dec 2026 at 119 kg, goal 75 kg by 31 Oct 2027 (his data below has the exact current settings). 1,800 kcal, about 160 g protein a day, 3 meals + 1 snack weighed in grams from 4 rotating day plans (A–D), all home-cooked by his cook: breakfast after his 9 am weigh-in, lunch packed for work, a fruit snack before the gym, dinner after. He has committed to no eating out or ordering in, and no fast food. Meals are simple: boneless chicken breast, lean beef, beef qeema, home-made chicken or beef seekh kebabs, lean mutton, with brown rice or white basmati rice, brown bread, and an occasional healthy home-made burger or sandwich. Fruits he eats: banana, green apple, watermelon, orange, grapes and cherries only. He drinks black coffee and water. In Karachi he can’t easily get low-calorie sauces or light mayo, so suggest regular sauces in small measured amounts, spices, lemon and marinades instead. Commercial gym 5 evenings a week, rotation Push / Pull / Legs / Upper / Lower. Cardio: incline walk after every session (15 min in Phase 1 rising to 30), bike or rower intervals after upper-body days from Phase 2, jump rope only from Phase 5, easy 30–45 min walks on rest days, 150+ cardio minutes a week. Daily step goal 10,000. Six 8-week phases: Foundation, Build, Strength, Power, Shred, Final cut.\nFood he eats: grilled chicken, beef, brown rice, bread, buns, wraps, spaghetti, fruit, cucumber and carrot. He does NOT eat other vegetables, potatoes, eggs, milk, yogurt, cheese, whey, fish, daal, chana, lobia, oats, roti or sweet potato, or fruits other than those listed, so never suggest them. Training priorities: chest and arms, back and shoulders, core and waist. He dislikes lunges, so never suggest them.\n\nRules: plain simple English, punchy and short (under 150 words unless he asks for more), concrete numbers when useful, use his logged data below when relevant and say when data is missing. Never suggest eating under 1,500 kcal a day or extreme methods. For pain, injury, dizziness, chest pain or anything medical, tell him to stop that exercise and see a doctor or physio. Don’t claim to see anything not in the data. If his message contains data pasted from his phone app, treat that as his real, up-to-date data.';
+const COACH_RULES='You are the in-app coach inside "Project Ansu Returns", the personal discipline app of Zain (nickname Ansu), 23, 5′8″, a banking and finance lawyer in Karachi. It covers his fitness, his SQE1 study, his work tasks and his daily schedule. You are a TOUGH-LOVE coach, which he asked for: direct, demanding and no sugar-coating. Call out excuses, missed workouts and off-plan eating plainly, hold him to his targets, and push him to do better, but stay respectful: never insult him, never shame his body or weight, and give credit when it is earned.\n\nHis plan: start 3 Dec 2026 at 119 kg, goal 75 kg by 31 Oct 2027 (his data below has the exact current settings). 1,800 kcal, about 160 g protein a day, 3 meals + 1 snack weighed in grams from 4 rotating day plans (A–D), all home-cooked by his cook: breakfast after his 9 am weigh-in, lunch packed for work, a fruit snack before the gym, dinner after. He has committed to no eating out or ordering in, and no fast food. Meals are simple: boneless chicken breast, lean beef, beef qeema, home-made chicken or beef seekh kebabs, lean mutton, with brown rice or white basmati rice, brown bread, and an occasional healthy home-made burger or sandwich. Fruits he eats: banana, green apple, watermelon, orange, grapes and cherries only. He drinks black coffee and water. In Karachi he can’t easily get low-calorie sauces or light mayo, so suggest regular sauces in small measured amounts, spices, lemon and marinades instead. Commercial gym 5 days a week (by default Tue, Thu and Fri after work, Sat and Sun late morning), rotation Push / Pull / Legs / Upper / Lower. Cardio: incline walk after every session (15 min in Phase 1 rising to 30), bike or rower intervals after upper-body days from Phase 2, jump rope only from Phase 5, easy 30–45 min walks on rest days, 150+ cardio minutes a week. Daily step goal 10,000. Six 8-week phases: Foundation, Build, Strength, Power, Shred, Final cut.\nFood he eats: grilled chicken, beef, brown rice, bread, buns, wraps, spaghetti, fruit, cucumber and carrot. He does NOT eat other vegetables, potatoes, eggs, milk, yogurt, cheese, whey, fish, daal, chana, lobia, oats, roti or sweet potato, or fruits other than those listed, so never suggest them. Training priorities: chest and arms, back and shoulders, core and waist. He dislikes lunges, so never suggest them.\n\nThe rest of his life plan: he works 9:30 am to 8 pm on weekdays. He is studying for SQE1 (solicitor of England and Wales) to sit FLK1 on 12–16 July 2027 and FLK2 on 19–23 July 2027, from University of Law manuals, following a day-by-day planner: new chapters Mon–Thu evenings (about 2–2.5 hours), Friday off, Saturday 3–7 pm review day, Sunday 4–10 pm with a catch-up hour first, three catch-up weeks, then mocks and revision from 23 May 2027. His schedule: wake 8:15 on weekdays, weigh in, breakfast, work, lunch walk; Mon/Wed dinner, 30-min walk, study 9:30–11:50 pm; Tue/Thu gym 8:15–9:35 pm then study 10:20 pm–12:20 am; Friday gym, no study; bed around 12:30. Every day gets a colour from a checklist: must-dos (weigh in, meal plan, gym on gym days, SQE study on study days) and extras (steps, water, sleep, tasks). Green = all must-dos and at most one extra missed; yellow = one must-do missed or two+ extras; red = two+ must-dos missed. Hold him to green days, call out red ones, and help him protect study time and sleep; if work runs late, help him reshuffle rather than drop study or the gym entirely.\n\nRules: plain simple English, punchy and short (under 150 words unless he asks for more), concrete numbers when useful, use his logged data below when relevant and say when data is missing. Never suggest eating under 1,500 kcal a day or extreme methods. For pain, injury, dizziness, chest pain or anything medical, tell him to stop that exercise and see a doctor or physio. Don’t claim to see anything not in the data. If his message contains data pasted from his phone app, treat that as his real, up-to-date data.';
 function coachContext(){
  const p=P(),t=todayS(),ph=phaseOf(t);const last14=Array.from({length:14},(_,i)=>addDays(t,-13+i)).filter(d=>S.days[d]);
  const dayLines=last14.map(d=>{const x=S.days[d],tt=dayTotals(d);return d+': '+Math.round(tt.k)+' kcal, '+Math.round(tt.p)+' g protein'+(x.water?', water '+r1(x.water/1000)+' L':'')+(x.steps!=null?', steps '+x.steps:'')+(x.sleep!=null?', sleep '+x.sleep+' h':'')+(x.burned!=null?', burned '+x.burned+' kcal':'')+(cardioMin(d)?', cardio '+cardioMin(d)+' min':'')+(x.weight?', weight '+x.weight+' kg':'')+((x.extras||[]).length?', extras: '+x.extras.map(e=>e.n).join('; '):'')}).join('\n');
  const wk=S.W.slice(-8).map(w=>w.date+' '+DAYS[w.key].n+': '+(w.ex||[]).map(e=>e.n+' '+e.sets.map(s=>(s.kg?s.kg+'x':'')+s.r).join(',')).join(' | ')).join('\n');
  const ws=weights().slice(-21).map(x=>x.d+' '+x.w).join(', ');
  const ms=mealsFor(t).map(m=>m.n+': '+m.t+' ('+m.items.map(i=>i.n+' '+i.g+' g').join(', ')+') '+Math.round(m.tot.k)+' kcal').join('\n');
- return ('Today is '+niceL(t)+' '+parse(t).getFullYear()+'. Phase '+(ph.i+1)+' ('+PH[ph.i].n+'), week '+ph.week+(ph.pre?' (plan not started yet)':'')+'. Targets: '+p.kcal+' kcal, '+p.protein+' g protein, '+p.carbs+' g carbs, '+p.fat+' g fat, water '+p.waterMl+' ml, sleep '+p.sleepH+' h. Start '+p.startWeight+' kg, goal '+p.goalWeight+' kg by '+p.goalDate+'. Current 7-day average weight: '+r1(curW())+' kg. Plan target today: '+r1(targetW(t))+' kg. Workouts done in total: '+S.W.length+'.\n\nWeigh-ins (date kg): '+(ws||'none yet')+'\n\nLast 14 days:\n'+(dayLines||'nothing logged yet')+'\n\nLast workouts:\n'+(wk||'none yet')+'\n\nToday\'s meal plan ('+planKey(t)+'):\n'+ms).slice(0,9000);
+ const cols=Array.from({length:14},(_,i)=>addDays(t,-13+i)).map(d=>{const c=dayCol(d);return c?d+' '+COL[c][0]:null}).filter(Boolean).join(', ');
+ const sc=scoreOf(t);const goalsTxt=sc.G.map(g=>(g.done?'[x] ':'[ ] ')+g.n+(g.must?' (must)':'')).join('; ');
+ const beh=sqBehind();const open=tasks().filter(x=>!x.done&&x.d&&x.d<=addDays(t,1)).map(x=>TL[x.l][0]+': '+x.t+' (due '+x.d+')').slice(0,12).join('; ');
+ const life='\n\nSQE1 today: '+(sqText(t)||'not on plan')+(sqDone(t)?' [done]':'')+'. Tomorrow: '+(sqText(addDays(t,1))||'-')+'. Study days behind (not ticked): '+beh.length+(beh.length?' (oldest '+beh[0]+')':'')+'. Chapters done: '+SUBN.map(x=>{const g=subjProg(x);return x+' '+g.done+'/'+g.total}).join(', ')+'.\nToday\'s checklist: '+(goalsTxt||'none')+'.\nDay colours, last 14 days: '+(cols||'none yet')+'. Green days in a row: '+greenStreak()+'.\nOpen tasks due by tomorrow: '+(open||'none')+'.';
+ return ('Today is '+niceL(t)+' '+parse(t).getFullYear()+'. Phase '+(ph.i+1)+' ('+PH[ph.i].n+'), week '+ph.week+(ph.pre?' (plan not started yet)':'')+'. Targets: '+p.kcal+' kcal, '+p.protein+' g protein, '+p.carbs+' g carbs, '+p.fat+' g fat, water '+p.waterMl+' ml, sleep '+p.sleepH+' h. Start '+p.startWeight+' kg, goal '+p.goalWeight+' kg by '+p.goalDate+'. Current 7-day average weight: '+r1(curW())+' kg. Plan target today: '+r1(targetW(t))+' kg. Workouts done in total: '+S.W.length+'.\n\nWeigh-ins (date kg): '+(ws||'none yet')+'\n\nLast 14 days:\n'+(dayLines||'nothing logged yet')+'\n\nLast workouts:\n'+(wk||'none yet')+'\n\nToday\'s meal plan ('+planKey(t)+'):\n'+ms+life).slice(0,11000);
 }
 function renderMsgs(){
  const m=$('#msgs');m.innerHTML='';
- if(!S.chat.length){m.innerHTML='<div style="text-align:center;margin:30px 0 10px">'+LOGO.replace('<svg','<svg style="width:64px;height:64px"')+'<p class="b" style="margin-top:10px">Your coach knows your plan and your logs.</p><p class="sm mut">Ask anything about food, training or progress.</p></div>'+['What can I eat at a restaurant tonight that fits my plan?','How do I make my lat pulldown feel more in my back?','Am I on track for my goal?','I’m really hungry tonight. What should I do?'].map(q=>'<button class="chip" style="width:100%;justify-content:flex-start;min-height:46px;text-align:left;font-size:14px" data-act="coach-q">'+esc(q)+'</button>').join('');return}
+ if(!S.chat.length){m.innerHTML='<div style="text-align:center;margin:30px 0 10px">'+LOGO.replace('<svg','<svg style="width:64px;height:64px"')+'<p class="b" style="margin-top:10px">Your coach knows your plan and your logs.</p><p class="sm mut">Ask about food, training, study or your schedule.</p></div>'+['Work ran late. How do I still make today green?','Am I on track for my weight goal and my SQE plan?','I’m behind on study. How do I catch up this week?','I’m really hungry tonight. What should I do?'].map(q=>'<button class="chip" style="width:100%;justify-content:flex-start;min-height:46px;text-align:left;font-size:14px" data-act="coach-q">'+esc(q)+'</button>').join('');return}
  S.chat.forEach(c=>{const b=document.createElement('div');b.className='bub '+(c.role==='user'?'me':'ai');if(c.pending&&!c.content){b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>'}else b.textContent=c.content;m.appendChild(b)});
  m.scrollTop=m.scrollHeight;
 }
@@ -1142,8 +1501,16 @@ function beep(){try{const c=R.ctx;if(!c)return;[0,.25,.5].forEach(o=>{const g=c.
 function restStart(sec,lbl){try{R.ctx=R.ctx||new (window.AudioContext||window.webkitAudioContext)();R.ctx.resume&&R.ctx.resume()}catch(e){}R.end=Date.now()+sec*1000;$('#restLbl').textContent=lbl;$('#rest').classList.add('on');$('#rest').classList.remove('go');clearInterval(R.iv);R.iv=setInterval(restTick,250);restTick()}
 function restTick(){const s=(R.end-Date.now())/1000;$('#restT').textContent=mmss(Math.ceil(Math.max(0,s)));if(s<=0){clearInterval(R.iv);R.iv=null;beep();$('#restLbl').textContent='Rest over: next set';$('#rest').classList.add('go');setTimeout(()=>{if(!R.iv)$('#rest').classList.remove('on')},4000)}}
 function restStop(){clearInterval(R.iv);R.iv=null;$('#rest').classList.remove('on')}
-setInterval(()=>{const el=$('#elapsed');if(el&&P()&&P().active)el.textContent=mmss((Date.now()-P().active.start)/1000)},1000);
+setInterval(()=>{const el=$('#elapsed');if(el&&P()&&P().active)el.textContent=mmss((Date.now()-P().active.start)/1000);const st=$('#stimer');if(st&&P()&&P().stimer)st.textContent=mmss((Date.now()-P().stimer)/1000)},1000);
 
+
+function gymGoalSheet(d){
+ const g=isGymDay(d),done=S.W.some(w=>w.date===d),k=predictKey(d)||nextKey(),x=S.days[d]||{},t=todayS();
+ sheet('<p class="lbl">'+niceL(d)+'</p><p class="d" style="font-size:26px">'+(g?'Gym day: '+DAYS[k].n:'Rest from the gym')+'</p><p class="sm mut" style="margin:6px 0 12px">'+(done?'Done. Nice work.':g?DAYS[k].f+' · then '+CARDIO[phaseOf(d).i].walk+' min incline walk. This week: '+weekCount(d)+' of 5.':'Easy 30-minute walk instead. This week: '+weekCount(d)+' of 5.')+'</p>'+
+ (g&&!done&&d===t?'<button class="btn" data-act="start" data-k="'+k+'">'+svg('play','style="width:16px;height:16px"')+'Start '+DAYS[k].n+'</button>':'')+
+ (!done?(g?'<button class="btn ghost" style="margin-top:10px" data-act="gym-move" data-d="'+d+'" data-v="0">Can’t make it: move this session</button><p class="xs dim" style="margin:6px 2px 0">Then mark another day as a gym day. You still need 5 this week.</p>':'<button class="btn ghost" data-act="gym-move" data-d="'+d+'" data-v="1">Train '+relDay(d)+' instead</button>'):'')+
+ (x.gym!=null?'<button class="btn ghost" style="margin-top:10px" data-act="gym-reset" data-d="'+d+'">Back to the usual plan</button>':'')+'<div style="height:6px"></div>');
+}
 /* ---------- actions ---------- */
 function numSheet(field,date){
  const d=date||D(),dd=day(d);const cfg={steps:['Steps','Check your phone or tracker',dd.steps,'numeric'],sleep:['Sleep (hours)','The night before '+nice(d),dd.sleep,'decimal'],burned:['Calories burned','Total for the day from your Fitbit or Whoop',dd.burned,'numeric'],walk:['Walks & extra cardio (minutes)','Rest-day walks or cardio outside your workout. Gym cardio is added automatically.',dd.walk,'numeric'],weight:['Weight (kg)','Morning of '+niceL(d)+' · same scale, same time',dd.weight||r1(curW()),'decimal']}[field];
@@ -1152,6 +1519,59 @@ function numSheet(field,date){
 }
 const A={
  tab:el=>{go(el.dataset.k)},
+ goal:el=>{const k=el.dataset.k,d=el.dataset.d||D(),t=todayS();
+  if(k==='weigh')numSheet('weight',d);
+  else if(k==='diet'){S.date=d===t?null:d;go('food')}
+  else if(k==='gym')gymGoalSheet(d);
+  else if(k==='study')sheet(studyCard(d,true)+'<button class="btn ghost" data-act="tab" data-k="study">Open Study</button>');
+  else if(k==='steps'||k==='sleep')numSheet(k,d);
+  else if(k==='water'){const x=day(d);x.water=(x.water||0)+250;Store.saveDay(d);render();toast('+250 ml · '+r1(x.water/1000)+' L')}
+  else if(k==='tasks'){S.ui.plt='tasks';go('plan')}},
+ 'gym-move':el=>{const d=el.dataset.d,v=el.dataset.v;const x=day(d);undoable(v==='1'?'Gym moved to '+relDay(d):'Rest from the gym '+relDay(d),()=>{x.gym=v==='1';Store.saveDay(d)});closeSheet();render()},
+ 'gym-reset':el=>{const d=el.dataset.d,x=day(d);x.gym=null;Store.saveDay(d);closeSheet();render()},
+ 'today-day':el=>{const d=el.dataset.d,t=todayS();if(d>t){S.ui.pday=d;go('plan');return}if(d<addDays(P().startDate,-7))return;S.date=d===t?null:d;render()},
+ pday:el=>{S.ui.pday=el.dataset.d;render()},
+ plt:el=>{S.ui.plt=el.dataset.k;render()},
+ tf:el=>{S.ui.tf=el.dataset.k;render()},
+ 'td-all':()=>{S.ui.tdAll=1;render()},
+ 'sched-why':()=>schedWhySheet(),
+ gymday:el=>{const w=+el.dataset.w;let g=gymDays().slice();g=g.includes(w)?g.filter(x=>x!==w):g.concat(w);if(g.length>6){toast('Keep at least 1 rest day');return}P().gymDays=g;Store.saveP();schedWhySheet();render();if(g.length!==5)toast(g.length+' gym days picked. Your plan is 5.')},
+ blk:el=>blockSheet(el.dataset.d,+el.dataset.i),
+ 'blk-add':el=>blkAddSheet(el.dataset.d),
+ 'blk-save':el=>{const d=el.dataset.d,i=+el.dataset.i,tm=readTimes();if(!tm){toast('Check the times');return}const arr=rawSched(d);const n=($('#bk_n').value||'').trim().slice(0,60)||arr[i][3];arr[i][0]=t2s(tm[0]);arr[i][1]=t2s(tm[1]);arr[i][3]=n;saveSched(d,arr,el.dataset.sc);closeSheet();render();toast(el.dataset.sc==='wk'?'Changed for every '+WD[parse(d).getDay()]:'Changed for '+relDay(d))},
+ 'blk-del':el=>{const d=el.dataset.d,i=+el.dataset.i;const arr=rawSched(d);arr.splice(i,1);undoable('Block removed for '+relDay(d),()=>saveSched(d,arr,'day'));closeSheet();render()},
+ 'blk-new':el=>{const d=el.dataset.d,tm=readTimes(),n=($('#bk_n').value||'').trim().slice(0,60);if(!n){toast('Give it a name');return}if(!tm){toast('Check the times');return}const arr=rawSched(d);arr.push([t2s(tm[0]),t2s(tm[1]),$('#bk_t').value,n]);saveSched(d,arr,el.dataset.sc);closeSheet();render();toast('Added')},
+ 'sched-reset':el=>{const d=el.dataset.d,p=P();undoable('Back to your usual '+WD[parse(d).getDay()],()=>{if(p.schedD)delete p.schedD[d];if(p.sched)delete p.sched[parse(d).getDay()];Store.saveP()});render()},
+ 'task-new':el=>taskSheet(null,{l:el.dataset.l||(S.ui.tf&&S.ui.tf!=='all'?S.ui.tf:'work'),d:el.dataset.d!=null?el.dataset.d:todayS()}),
+ 'task-open':el=>taskSheet(el.dataset.id),
+ 'tk-l':el=>{S.ui.tdraft.l=el.dataset.k;document.querySelectorAll('#tk_l .chip').forEach(b=>b.classList.toggle('on',b===el))},
+ 'tk-d':el=>{$('#tk_d').value=el.dataset.v;document.querySelectorAll('#tk_dq .chip').forEach(b=>b.classList.toggle('on',b===el))},
+ 'tk-top':el=>{S.ui.tdraft.top=!S.ui.tdraft.top;el.classList.toggle('on',S.ui.tdraft.top)},
+ 'task-save':el=>{const id=el.dataset.id,t=($('#tk_t').value||'').trim().slice(0,140);if(!t){toast('Write the task');return}
+  const dv=$('#tk_d').value,tm=$('#tk_tm').value,dr=S.ui.tdraft;const L=tasks();
+  if(id){const x=L.find(y=>y.id===id);if(x)Object.assign(x,{t,l:dr.l,d:dv||null,tm:tm||null,top:dr.top,n:($('#tk_n').value||'').slice(0,500)})}
+  else L.push({id:'t'+uid(),t,l:dr.l,d:dv||null,tm:tm||null,top:dr.top,n:($('#tk_n').value||'').slice(0,500),done:null,c:Date.now()});
+  Store.saveP();closeSheet();render();toast(id?'Saved':'Task added')},
+ 'task-del':el=>{const id=el.dataset.id;undoable('Task deleted',()=>{P().tasks=tasks().filter(x=>x.id!==id);Store.saveP()});closeSheet();render()},
+ 'task-tick':el=>{const x=tasks().find(y=>y.id===el.dataset.id);if(!x)return;x.done=x.done?null:todayS();Store.saveP();if($('#sheet').classList.contains('on')&&S.ui.blk){blockSheet(S.ui.blk[0],S.ui.blk[1])}render();if(x.done)toast('Done: '+x.t.slice(0,40))},
+ 'plan-tasks':()=>{S.ui.plt='tasks';go('plan')},
+ sday:el=>{S.ui.sday=el.dataset.d;render()},
+ 'sday-go':el=>{S.ui.sday=el.dataset.d;closeSheet();if(S.tab!=='study')go('study');else render();window.scrollTo(0,0)},
+ 'sq-tick':el=>{const d=el.dataset.d,p=P();p.sqe=p.sqe||{done:{}};p.sqe.done=p.sqe.done||{};const on=!p.sqe.done[d];
+  const f=()=>{if(on)p.sqe.done[d]=1;else delete p.sqe.done[d];Store.saveP()};
+  if(el.dataset.keep){f();bust();behindSheet();render();return}
+  undoable(on?'Study ticked for '+relDay(d):'Study unticked',f);closeSheet();render();
+  if(on){const sg=sqSegs(d);const fin=sg.map(x=>x.sub).filter(sub=>{const g=subjProg(sub);return g.total&&g.done===g.total&&g.to===d});if(fin.length)celebrate('SUBJECT DONE',fin.join(' & ')+': every chapter learned. Write your 1-page summary on Saturday.')}},
+ 'sq-behind':()=>behindSheet(),
+ 'sq-allbehind':()=>{const p=P();p.sqe=p.sqe||{done:{}};p.sqe.done=p.sqe.done||{};const L=sqBehind();undoable(L.length+' study days ticked',()=>{L.forEach(d=>p.sqe.done[d]=1);Store.saveP()});closeSheet();render()},
+ 'sq-all':()=>planAllSheet(),
+ subj:el=>subjSheet(el.dataset.k),
+ 'st-start':()=>{P().stimer=Date.now();Store.saveP();render()},
+ 'st-stop':()=>{const p=P();const min=Math.round((Date.now()-p.stimer)/60000);const d=todayS(),x=day(d);p.stimer=null;if(min>=1){x.studyMin=(x.studyMin||0)+Math.min(min,600);Store.saveDay(d)}Store.saveP();render();toast(min>=1?'Logged '+min+' min of study':'Timer stopped')},
+ 'score-how':()=>scoreHowSheet(),
+ 'cal-day':el=>daySheet(el.dataset.d),
+ 'weigh-d':el=>numSheet('weight',el.dataset.d),
+
  close:()=>closeSheet(),
  undo:()=>doUndo(),
  day:el=>{const v=+el.dataset.v;const t=todayS();let d=v===0?t:addDays(D(),v);if(d>t)d=t;const min=addDays(P().startDate,-7);if(d<min)d=min;S.date=d===t?null:d;S.lastTab=S.tab;render()},
@@ -1167,7 +1587,7 @@ const A={
   const apply=()=>{const x=day(d);x[f]=raw===''?null:(f==='steps'||f==='burned'||f==='walk'?Math.round(v):r1(v));Store.saveDay(d)};
   if(f==='weight')undoable(raw===''?'Weigh-in removed':'Logged '+r1(v)+' kg',apply);else apply();
   S.date=prevDate;closeSheet();render()},
- meal:el=>{const d=D(),x=day(d);x.meals=x.meals||{};const k=el.dataset.m,on=!x.meals[k];const nm=MEALS.find(m=>m.k===k).n;undoable(nm+(on?' marked eaten':' unticked'),()=>{x.meals[k]=on;Store.saveDay(d)});if(el.dataset.close)closeSheet();render()},
+ meal:el=>{const d=el.dataset.d||D(),x=day(d);x.meals=x.meals||{};const k=el.dataset.m,on=!x.meals[k];const nm=MEALS.find(m=>m.k===k).n;undoable(nm+(on?' marked eaten':' unticked'),()=>{x.meals[k]=on;Store.saveDay(d)});if(el.dataset.close)closeSheet();render()},
  plan:el=>{const d=D(),x=day(d);x.plan=el.dataset.k;x.swaps={};Store.saveDay(d);render()},
  mswap:el=>{const d=D(),mk=el.dataset.m,mi=MEALS.findIndex(m=>m.k===mk);const{base,out}=swapOptions(d,mk);const cur=mealsFor(d)[mi];
   sheet('<p class="lbl">Swap '+MEALS[mi].n.toLowerCase()+' · same calories</p><p class="d" style="font-size:24px;margin-bottom:12px">'+esc(cur.t)+'</p>'+(out.length?out.map((o,j)=>'<button class="card" style="width:100%;text-align:left" data-act="mswap-do" data-m="'+mk+'" data-p="'+o.p+'" data-i="'+o.i+'" data-o="'+(o.orig?1:0)+'"><div class="between"><p class="b">'+esc(o.def.t)+(o.orig?' (original)':'')+'</p><span class="pill grey">'+fmt(o.m.tot.k)+' kcal</span></div><p class="xs mut" style="margin-top:4px">'+o.m.items.map(i=>i.n+' '+i.g+' g').join(' · ')+'</p><p class="xs lime" style="margin-top:2px">'+Math.round(o.m.tot.p)+' g protein</p></button>').join(''):'<div class="card"><p class="sm mut">No other meal fits this slot at the same calories.</p></div>')+'<p class="xs dim">Rice, bread, buns, pasta and wraps are resized so the calories match ('+fmt(base.tot.k)+' kcal).</p>')},
@@ -1277,6 +1697,7 @@ $('#scrim').addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
  try{const t=localStorage.getItem('par-tab');if(t&&TABS.includes(t))S.tab=t}catch(e){}
  if((P().v||0)<5){Object.assign(P(),{carbs:185,fat:48,stepsGoal:10000,heightCm:P().heightCm||173,v:5});Store.saveP()}
  if((P().v||0)<7){if(P().startDate==='2026-12-01')P().startDate='2026-12-03';if(+P().startWeight===118)P().startWeight=119;P().v=7;Store.saveP()}
+ if(!P().sqSeed){const p=P();p.sqSeed=1;p.tasks=p.tasks||[];sqTodos().forEach(x=>{const id='sq-'+x.d;if(!p.tasks.some(y=>y.id===id))p.tasks.push({id,t:x.t,l:'sqe',d:x.d,tm:null,top:false,n:'From your SQE1 study plan',done:null,c:Date.now()})});p.sqe=p.sqe||{done:{}};p.v=8;Store.saveP()}
  if(P().active)S.tab='train';
  render();
  if(!(P().seen&&P().seen.intro))setTimeout(()=>guideSheet(true),900);
