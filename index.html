@@ -468,7 +468,7 @@ const LINES=['Nobody else can do your reps.','The October version of you is buil
 
 
 const STANDALONE=true;
-const BUILD='20261201001657';
+const BUILD='20261201001938';
 async function checkUpdate(){if(!STANDALONE||BUILD==='dev')return;try{const r=await fetch('./index.html?u='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!(P()&&P().active)&&!$('#sheet').classList.contains('on')){try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();reg&&reg.update()}catch(e){}location.reload()}}catch(e){}}
 const CLAUDE_URL='https://claude.ai/artifact/S7V4ae5gJXH9y6mkkAh5an';
 const IDB={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{const r=indexedDB.open('par',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
@@ -880,6 +880,12 @@ function sqeCountdown(){
  const lw=diff(t,'2027-05-22');
  return '<button class="card tap sqecd" data-act="tab" data-k="study" style="text-align:left"><div class="between" style="align-items:flex-end"><div><p class="lbl" style="margin:0;color:#C29BFF">SQE1 countdown</p><p class="d" style="font-size:44px;line-height:1">'+(n1>0?n1:n1===0?'TODAY':'FLK2')+(n1>0?'<span class="sm mut" style="font-family:DM Sans;font-weight:400"> days</span>':'')+'</p><p class="xs mut">'+(n1>=0?'to FLK1 · '+(P().flk1Day?niceL(a):'week of 12–16 Jul'):'FLK2 in '+n2+' days')+'</p></div><div style="text-align:right"><p class="xs mut">FLK2</p><p class="b">'+(P().flk2Day?niceL(b):'19–23 Jul')+'</p><p class="xs mut">'+Math.floor(Math.max(0,n1)/7)+' weeks to go</p></div></div><div class="bar" style="height:6px;margin-top:10px"><i style="width:'+(ct?cd/ct*100:0)+'%;background:#C29BFF"></i></div><p class="xs mut" style="margin-top:5px">'+cd+' of '+ct+' chapters learned'+(lw>0?' · '+lw+' days to finish learning (22 May)':'')+'</p></button>';
 }
+function goalCountdown(){
+ const p=P(),t=todayS(),n=diff(t,p.goalDate);if(n<0)return '';
+ const cw=curW(),lost=Math.max(0,p.startWeight-cw),left=Math.max(0,cw-p.goalWeight),pct=clamp(lost/(p.startWeight-p.goalWeight)*100,0,100);
+ const pre=t<p.startDate,wk=Math.max(1,(n)/7),need=left/wk;
+ return '<button class="card tap" data-act="tab" data-k="journey" style="text-align:left"><div class="between" style="align-items:flex-end"><div><p class="lbl" style="margin:0;color:var(--lime)">Goal weight countdown</p><p class="d" style="font-size:44px;line-height:1">'+n+'<span class="sm mut" style="font-family:DM Sans;font-weight:400"> days</span></p><p class="xs mut">to '+p.goalWeight+' kg · '+niceL(p.goalDate)+' '+parse(p.goalDate).getFullYear()+'</p></div><div style="text-align:right"><p class="xs mut">'+(weights().length?'Now (7-day avg)':'Start')+'</p><p class="b">'+r1(cw)+' kg</p><p class="xs mut">'+r1(left)+' kg to go</p></div></div><div class="bar" style="height:6px;margin-top:10px"><i style="width:'+pct+'%"></i></div><p class="xs mut" style="margin-top:5px">'+(lost>0?r1(lost)+' kg lost · '+Math.round(pct)+'% there':'0% so far')+' · '+(pre?'starts '+niceL(p.startDate):'needs about '+r1(need)+' kg a week')+'</p></button>';
+}
 function bName(b,d){if(b.k==='study'&&/^SQE:/.test(b.n)&&sqIsDay(d))return sqMust(d)?'SQE study':'SQE: optional (questions or catch-up)';if(b.k==='gym'&&!isGymDay(d))return 'Rest from the gym';return b.n}
 function nowCard(){
  const n=nowBlock();if(!n.cur&&!n.next)return '';
@@ -1082,7 +1088,7 @@ function rToday(){
  const sg=stepsGoal();
  let out='<div class="hdr"><div><p class="mut sm">'+(ph.pre?'Day 1 is '+niceL(p.startDate):'Day '+n+' of '+total)+' · '+(left>=0?left+' days left':'goal date passed')+'</p><h1>'+(isT?greet+', '+esc(p.name):'Looking back')+'</h1></div><div style="display:flex;gap:7px"><button class="iconbtn" data-act="tab" data-k="progress" aria-label="Progress">'+svg('progress')+'</button><button class="iconbtn" data-act="tab" data-k="journey" aria-label="Journey">'+svg('trophy')+'</button><button class="iconbtn" data-act="coach" aria-label="Open coach" style="color:var(--lime)">'+svg('chat')+'</button></div></div>';
  out+=dateBar();
- if(isT)out+=sqeCountdown();
+ if(isT)out+=sqeCountdown()+goalCountdown();
  if(isT&&ph.pre)out+='<div class="card hero"><p class="b lime">Day 1 is '+niceL(p.startDate)+'</p><p class="sm mut" style="margin-top:4px">'+(-ph.n)+' day'+(-ph.n===1?'':'s')+' to go. SQE study is already running. Your daily checklist and day colours start on day 1, with your first weigh-in that morning.</p></div>';
  out+=scoreCard(d);if(isT)out+=nowCard();
  if(isT){const wd=parse(t).getDay(),rw=reviewWeek();if((wd===0||wd===1||wd===2)&&!ph.pre&&diff(p.startDate,addDays(rw,6))>=0&&!(p.seen&&p.seen['wk'+rw]))out+='<button class="card hero tap" data-act="checkin" data-k="'+rw+'"><div class="between"><div><p class="lbl lime">Sunday check-in</p><p class="b" style="font-size:17px">Your weekly review is ready</p><p class="xs mut">Week of '+nice(rw)+' · 1 thing to change next week</p></div>'+svg('right','style="width:20px;height:20px"')+'</div></button>';
