@@ -1,7 +1,7 @@
 {
   "name": "Project Ansu Returns",
   "short_name": "Ansu Returns",
-  "description": "Daily discipline: gym, meals, SQE1 study, tasks and schedule. 119 kg to 75 kg by October 2027.",
+  "description": "Your evening plan and your workouts.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
